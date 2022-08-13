@@ -1,0 +1,15 @@
+{
+	"help": false,
+	"debug": false,
+	"verbose": false,
+	"coverage": false,
+	"serial": false,
+	"alias": "",
+	"cross": "",
+	"cjc_version": "0.31.4",
+	"organization": "wqy",
+	"name": "VCard",
+	"description": "A third party library that process the v-card",
+	"version": "0.0.1",
+	"output_type": "executable"
+}

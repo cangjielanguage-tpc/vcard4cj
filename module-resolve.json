@@ -1,0 +1,20 @@
+{
+  "resolves": [
+    {
+      "organization": "wqy",
+      "name": "VCard",
+      "path": "./",
+      "packagePath": "/mnt/d/Code/Cangjie/vcard/src",
+      "packageName": "VCard/com.wqy.vcard",
+      "version": "0.0.1",
+      "hash": "-2010630871212113337",
+      "isMacroPackage": false,
+      "output_type": "executable",
+      "command_option": "",
+      "requires": [],
+      "package_requires": {},
+      "foreign_requires": {},
+      "cross_compile_configuration": {}
+    }
+  ]
+}
