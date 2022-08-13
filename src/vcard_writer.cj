@@ -165,23 +165,3 @@ class VCardWriter {
         content.append("GEO:" + longitude.toString() + "," + latitude.toString() + CRLF)
     }
 }
-
-main() {
-    let vcard = VCardWriter()
-    vcard.setName(familyName: "武", givenName: "清云", namePrefix: "伟大的", nameSuffix: "大帝")
-    vcard.setBirthdate(Time.now())
-    vcard.setDeliveryAddress(
-        DeliveryType.HOME,
-        postOfficeAddress: "彬县",
-        street: "滑稽街",
-        locality: "CN",
-        region: "陕西",
-        postalCode: "713500",
-        country: "中国"
-    )
-    vcard.setTelephoneNumber(TelephoneType.HOME, "15706036031")
-    vcard.setTelephoneNumber(TelephoneType.WORK, "110")
-    vcard.setEmail(EmailType.INTERNET, "EmperorWQY@outlook.com")
-    vcard.setDeliveryLabel(DeliveryType.WORK, "陕西省，咸阳市，彬州市\n华宇珍品")
-    vcard.saveFile()
-}
