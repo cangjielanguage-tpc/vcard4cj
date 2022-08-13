@@ -4,7 +4,7 @@ from std import io.*
 from std import collection.*
 from std import time.*
 
-class VCardWriter {
+public class VCardWriter {
     let CRLF = "\r\n"
     let fieldDelimiter = ';'
     let lineBreakChar = "=0A=0b="
@@ -46,9 +46,26 @@ class VCardWriter {
         content.append(namePrefix + fieldDelimiter)
         content.append(nameSuffix + fieldDelimiter + CRLF)
     }
-    public func setPhotograph(path: String) {
-        // TODO: Read file to binary, get the extend name and encoding to base64
-        // PHOTO;ENCODING=BASE64;TYPE=GIF:{BASE64 Content}
+    public func setPhotograph(photoType: PhotoType, path: String) {
+        let img = MediaUtility.encodeImageToBase64(path)
+        let pType = match (photoType) {
+            case GIF => "GIF"
+            case CGM => "CGM"
+            case WMF => "WMF"
+            case BMP => "BMP"
+            case MET => "MET"
+            case PMB => "PMB"
+            case DIB => "DIB"
+            case PICT => "PICT"
+            case TIFF => "TIFF"
+            case PS => "PS"
+            case PDF => "PDF"
+            case JPEG => "JPEG"
+            case MPEG => "MPEG"
+            case MPEG2 => "MPEG2"
+            case AVI => "AVI"
+        }
+        content.append("PHOTO;ENCODING=BASE64;TYPE=" + pType + ":" + img + CRLF)
     }
     public func setBirthdate(birthDate: Time) {
         let dateTime = birthDate.toString("yyyyMMdd")
@@ -164,4 +181,46 @@ class VCardWriter {
     public func setGeographicPosition(longitude: Float64, latitude: Float64) {
         content.append("GEO:" + longitude.toString() + "," + latitude.toString() + CRLF)
     }
+    public func setOrganizationalTitle(title: String) {
+        content.append("TITLE:" + title + CRLF)
+    }
+    public func setOrganizationalRole(role: String) {
+        content.append("ROLE:" + role + CRLF)
+    }
+    public func setOrganizationalLogo(photoType: PhotoType, path: String) {
+        let img = MediaUtility.encodeImageToBase64(path)
+        let pType = match (photoType) {
+            case GIF => "GIF"
+            case CGM => "CGM"
+            case WMF => "WMF"
+            case BMP => "BMP"
+            case MET => "MET"
+            case PMB => "PMB"
+            case DIB => "DIB"
+            case PICT => "PICT"
+            case TIFF => "TIFF"
+            case PS => "PS"
+            case PDF => "PDF"
+            case JPEG => "JPEG"
+            case MPEG => "MPEG"
+            case MPEG2 => "MPEG2"
+            case AVI => "AVI"
+        }
+        content.append("LOGO;ENCODING=BASE64;TYPE=" + pType + ":" + img + CRLF)
+    }
+    public func setOrganizationalName(name!: String = "", unit!: String = "", additionalUnits!: Array<String> = []) {
+        let additional = StringBuilder()
+        for (item in additionalUnits) {
+            additional.append(item + fieldDelimiter)
+        }
+        content.append("ORG:" + name + fieldDelimiter)
+        content.append(unit + fieldDelimiter)
+        content.append(additional.toString() + CRLF)
+    }
+}
+
+main() {
+    var card = VCardWriter()
+    card.setFormattedName("wqy")
+    card.saveFile()
 }
