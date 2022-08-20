@@ -28,17 +28,12 @@ public class VCardAddress <: ToString {
         this.country = country
     }
 
+    public func getType() {
+        addressType.toString()
+    }
+
     public override func toString() {
-        let aType = match (addressType) {
-            case DOM => "DOM"
-            case INTL => "INTL"
-            case POSTAL => "POSTAL"
-            case PARCEL => "PARCEL"
-            case HOME => "HOME"
-            case WORK => "WORK"
-        }
-        aType + ':' + postOfficeAddress + ';' + extendedAddress + ';' + street + ';' + region + ';' + postalCode + ';' +
-            country
+        postOfficeAddress + ';' + extendedAddress + ';' + street + ';' + region + ';' + postalCode + ';' + country
     }
 
     public func setAddressType(addressType: DeliveryType) {

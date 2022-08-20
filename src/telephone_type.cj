@@ -1,5 +1,23 @@
 package com.wqy.vcard
 
-public enum TelephoneType {
+public enum TelephoneType <: ToString {
     PREF | WORK | HOME | VOICE | FAX | MSG | CELL | PAGER | BBS | MODEM | CAR | ISDN | VIDEO
+
+    public override func toString() {
+        match (this) {
+            case PREF => "PREF"
+            case WORK => "WORK"
+            case HOME => "HOME"
+            case VOICE => "VOICE"
+            case FAX => "FAX"
+            case MSG => "MSG"
+            case CELL => "CELL"
+            case PAGER => "PAGER"
+            case BBS => "BBS"
+            case MODEM => "MODEM"
+            case CAR => "CAR"
+            case ISDN => "ISDN"
+            case VIDEO => "VIDEO"
+        }
+    }
 }

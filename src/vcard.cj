@@ -21,24 +21,7 @@ public class VCard {
 
     public func addPhotograph(photoType: PhotoType, path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
-        let pType = match (photoType) {
-            case GIF => "GIF"
-            case CGM => "CGM"
-            case WMF => "WMF"
-            case BMP => "BMP"
-            case MET => "MET"
-            case PMB => "PMB"
-            case DIB => "DIB"
-            case PICT => "PICT"
-            case TIFF => "TIFF"
-            case PS => "PS"
-            case PDF => "PDF"
-            case JPEG => "JPEG"
-            case MPEG => "MPEG"
-            case MPEG2 => "MPEG2"
-            case AVI => "AVI"
-        }
-        content.put("PHOTO;", "ENCODING=BASE64;TYPE=" + pType + ":" + img)
+        content.put("PHOTO;" + "ENCODING=BASE64;TYPE=" + photoType.toString() + ":", img)
     }
 
     public func addBirthdate(birthDate: Time) {
@@ -47,65 +30,15 @@ public class VCard {
     }
 
     public func addAddress(address: VCardAddress) {
-        content.put("ADR;", address.toString())
-    }
-
-    public func addLabel(labelType: DeliveryType, labelContent: String) {
-        let lType = match (labelType) {
-            case DOM => "DOM"
-            case INTL => "INTL"
-            case POSTAL => "POSTAL"
-            case PARCEL => "PARCEL"
-            case HOME => "HOME"
-            case WORK => "WORK"
-        }
-        let labelArr = labelContent.toCharArray()
-        var label = StringBuilder()
-        for (item in labelArr) {
-            if (item == '\n' || item == '\r') {
-                label.append("=0D=0A=")
-            } else {
-                label.append(item)
-            }
-        }
-        content.put("LABEL;", lType + ':' + label.toString())
+        content.put("ADR;" + address.getType() + ':', address.toString())
     }
 
     public func addTelephoneNumber(telType: TelephoneType, number: String) {
-        let tType = match (telType) {
-            case PREF => "PREF"
-            case WORK => "WORK"
-            case HOME => "HOME"
-            case VOICE => "VOICE"
-            case FAX => "FAX"
-            case MSG => "MSG"
-            case CELL => "CELL"
-            case PAGER => "PAGER"
-            case BBS => "BBS"
-            case MODEM => "MODEM"
-            case CAR => "CAR"
-            case ISDN => "ISDN"
-            case VIDEO => "VIDEO"
-        }
-        content.put("TEL;", tType + ':' + number)
+        content.put("TEL;" + telType.toString() + ':', number)
     }
 
     public func addEmail(mailType: EmailType, email: String) {
-        let eType = match (mailType) {
-            case AOL => "AOL"
-            case AppleLink => "AppleLink"
-            case ATTMail => "ATTMail"
-            case CIS => "CIS"
-            case eWorld => "eWorld"
-            case INTERNET => "INTERNET"
-            case IBMMail => "IBMMail"
-            case MCIMail => "MCIMail"
-            case POWERSHARE => "POWERSHARE"
-            case PRODIGY => "PRODIGY"
-            case TLX => "TLX"
-            case X400 => "X400"
-        }
-        content.put("EMAIL;", eType + ':' + email)
+        content.put("EMAIL;" + mailType.toString() + ':', email)
     }
 
     public func addMailer(mailer: String) {
@@ -130,58 +63,97 @@ public class VCard {
 
     public func addOrganizationalLogo(photoType: PhotoType, path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
-        let pType = match (photoType) {
-            case GIF => "GIF"
-            case CGM => "CGM"
-            case WMF => "WMF"
-            case BMP => "BMP"
-            case MET => "MET"
-            case PMB => "PMB"
-            case DIB => "DIB"
-            case PICT => "PICT"
-            case TIFF => "TIFF"
-            case PS => "PS"
-            case PDF => "PDF"
-            case JPEG => "JPEG"
-            case MPEG => "MPEG"
-            case MPEG2 => "MPEG2"
-            case AVI => "AVI"
-        }
-        content.put("LOGO;", "ENCODING=BASE64;TYPE=" + pType + ":" + img)
+        content.put("LOGO;" + "ENCODING=BASE64;TYPE=" + photoType.toString() + ":", img)
     }
 
-    public func addOrganizationalName(name!: String = "", unit!: String = "", additionalUnits!: Array<String> = []) {
-        let additional = StringBuilder()
-        for (item in additionalUnits) {
-            additional.append(item + ';')
-        }
-        content.put("ORG:", name + ';' + unit + ';' + additional.toString())
+    public func addOrganizationalName(name!: String = "") {
+        content.put("ORG:", name)
     }
 
-    public func getName(){
+    public func getName() {
         content.get("N:")
     }
 
-    public func getFormattedName(){
-        var fn = content.get("FN:")
-
+    public func getFormattedName() {
+        let fn = content.get("FN:").getOrThrow()
+        let fns = fn.split(';')
+        try {
+            VCardName(
+                familyName: fns[0],
+                givenName: fns[1],
+                setitionalNames: fns[2],
+                namePrefix: fns[3],
+                nameSuffix: fns[4]
+            )
+        } catch (ex: IndexOutOfBoundsException) {
+            throw Exception("Name Format Error : " + ex.getMessage())
+        }
     }
 
-    public func getPhotograph(){
-        // get value
-        // split with ':'
-        // get last index
-        // base64 to byte
-        // write and return path
+    public func getPhotograph() {
+        var photo = content.get("PHOTO;").getOrThrow()
+        var photoBase64 = photo.split(':')[1]
+        MediaUtility.decodeBase64ToImage(photoBase64)
     }
 
-    public func getBirthdate(){
-        let dateStr = content.get("BDAY:")
-        // format time
+    public func getBirthdate() {
+        let dateStr = content.get("BDAY:").getOrThrow()
+        Time.parse(dateStr)
     }
 
-    public func getAddress(){
+    public func getAddress(addressType: DeliveryType) {
+        let addr = content.get("ADDR;" + addressType.toString() + ":").getOrThrow()
+        let addrs = addr.split(';')
+        try {
+            VCardAddress(
+                addressType,
+                postOfficeAddress: addrs[0],
+                extendedAddress: addrs[1],
+                street: addrs[2],
+                locality: addrs[3],
+                region: addrs[4],
+                postalCode: addrs[5],
+                country: addrs[6]
+            )
+        } catch (ex: IndexOutOfBoundsException) {
+            throw Exception("Address Format Error : " + ex.getMessage())
+        }
+    }
 
+    public func getTelephoneNumber(telType: TelephoneType) {
+        content.get("TEL;" + telType.toString() + ':')
+    }
+
+    public func getEmail(emailType: EmailType) {
+        content.get("EMAIL;" + emailType.toString() + ':')
+    }
+
+    public func getMailer() {
+        content.get("MAILER:")
+    }
+
+    public func getTimeZone() {
+        content.get("TZ:")
+    }
+
+    public func getGeographicPosition() {
+        content.get("GEO:")
+    }
+
+    public func getOrganizationTitle() {
+        content.get("TITLE:")
+    }
+
+    public func getOrganizationRole() {
+        content.get("ROLE:")
+    }
+
+    public func getOrganizationLogo(photoType: PhotoType) {
+        content.get("LOGO;ENCODING=BASE64;TYPE=" + photoType.toString() + ":")
+    }
+
+    public func getOrganizationName(){
+        content.get("ORG:")
     }
 
     public func saveToVCF(path: String) {
@@ -195,7 +167,6 @@ public class VCard {
                 for ((k, v) in content) {
                     sb.append(k + v + "\r\n")
                 }
-
                 stream.write(begin + "\r\n" + version + sb.toString() + "\r\n" + end)
                 stream.flush()
                 stream.close()
