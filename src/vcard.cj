@@ -19,9 +19,9 @@ public class VCard {
         content.put("N:", name.toString())
     }
 
-    public func addPhotograph(photoType: PhotoType, path: String) {
+    public func addPhotograph(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
-        content.put("PHOTO;" + "ENCODING=BASE64;TYPE=" + photoType.toString() + ":", img)
+        content.put("PHOTO;ENCODING=BASE64;TYPE=JPEG:", img)
     }
 
     public func addBirthdate(birthDate: Time) {
@@ -61,21 +61,21 @@ public class VCard {
         content.put("ROLE:", role)
     }
 
-    public func addOrganizationalLogo(photoType: PhotoType, path: String) {
+    public func addOrganizationalLogo(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
-        content.put("LOGO;" + "ENCODING=BASE64;TYPE=" + photoType.toString() + ":", img)
+        content.put("LOGO;ENCODING=BASE64;TYPE=JPEG:", img)
     }
 
     public func addOrganizationalName(name!: String = "") {
         content.put("ORG:", name)
     }
 
-    public func getName() {
-        content.get("N:")
+    public func getFormattedName() {
+        content.get("N")
     }
 
-    public func getFormattedName() {
-        let fn = content.get("FN:").getOrThrow()
+    public func getName() {
+        let fn = content.get("FN").getOrThrow()
         let fns = fn.split(';')
         try {
             VCardName(
@@ -91,18 +91,17 @@ public class VCard {
     }
 
     public func getPhotograph() {
-        var photo = content.get("PHOTO;").getOrThrow()
-        var photoBase64 = photo.split(':')[1]
-        MediaUtility.decodeBase64ToImage(photoBase64)
+        var photo = content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG").getOrThrow()
+        MediaUtility.decodeBase64ToImage(photo)
     }
 
     public func getBirthdate() {
-        let dateStr = content.get("BDAY:").getOrThrow()
-        Time.parse(dateStr)
+        let dateStr = content.get("BDAY").getOrThrow()
+        Time.parse(dateStr,"yyyyMMdd")
     }
 
     public func getAddress(addressType: DeliveryType) {
-        let addr = content.get("ADDR;" + addressType.toString() + ":").getOrThrow()
+        let addr = content.get("ADR;" + addressType.toString()).getOrThrow()
         let addrs = addr.split(';')
         try {
             VCardAddress(
@@ -116,44 +115,48 @@ public class VCard {
                 country: addrs[6]
             )
         } catch (ex: IndexOutOfBoundsException) {
-            throw Exception("Address Format Error : " + ex.getMessage())
+            throw Exception("Address Format Error")
         }
     }
 
     public func getTelephoneNumber(telType: TelephoneType) {
-        content.get("TEL;" + telType.toString() + ':')
+        content.get("TEL;" + telType.toString())
     }
 
     public func getEmail(emailType: EmailType) {
-        content.get("EMAIL;" + emailType.toString() + ':')
+        content.get("EMAIL;" + emailType.toString())
     }
 
     public func getMailer() {
-        content.get("MAILER:")
+        content.get("MAILER")
     }
 
     public func getTimeZone() {
-        content.get("TZ:")
+        content.get("TZ")
     }
 
     public func getGeographicPosition() {
-        content.get("GEO:")
+        content.get("GEO")
     }
 
     public func getOrganizationTitle() {
-        content.get("TITLE:")
+        content.get("TITLE")
     }
 
     public func getOrganizationRole() {
-        content.get("ROLE:")
+        content.get("ROLE")
     }
 
-    public func getOrganizationLogo(photoType: PhotoType) {
-        content.get("LOGO;ENCODING=BASE64;TYPE=" + photoType.toString() + ":")
+    public func getOrganizationLogo() {
+        content.get("LOGO;ENCODING=BASE64;TYPE=JPEG")
     }
 
-    public func getOrganizationName(){
-        content.get("ORG:")
+    public func getOrganizationName() {
+        content.get("ORG")
+    }
+
+    public func clear() {
+        content.clear()
     }
 
     public func saveToVCF(path: String) {
@@ -167,7 +170,7 @@ public class VCard {
                 for ((k, v) in content) {
                     sb.append(k + v + "\r\n")
                 }
-                stream.write(begin + "\r\n" + version + sb.toString() + "\r\n" + end)
+                stream.write(begin + "\r\n" + version + "\r\n" + sb.toString() + "\r\n" + end)
                 stream.flush()
                 stream.close()
             } else {
@@ -179,9 +182,23 @@ public class VCard {
     }
 
     public func readFromVCF(path: String) {
-        // read 
-        // split with CRLF
-        // clear content
-        // put to content
+        let stream = FileStream(path, AccessMode.Read, OpenMode.Open)
+        if (stream.openFile()) {
+            if (stream.canRead()) {
+                let temp = stream.readAllText()
+                let items = temp.split("\r\n",removeEmpty:true)
+                content.clear()
+                for (item in items) {
+                    let keyValue = item.split(':')
+                    content.put(keyValue[0], keyValue[1])
+                }
+                stream.flush()
+                stream.close()
+            } else {
+                throw IOException("Can not read vcf file")
+            }
+        } else {
+            throw IOException("Can not open vcf file")
+        }
     }
 }

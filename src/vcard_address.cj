@@ -1,3 +1,5 @@
+package com.wqy.vcard
+
 public class VCardAddress <: ToString {
     var addressType: DeliveryType
     var postOfficeAddress: String
@@ -33,7 +35,7 @@ public class VCardAddress <: ToString {
     }
 
     public override func toString() {
-        postOfficeAddress + ';' + extendedAddress + ';' + street + ';' + region + ';' + postalCode + ';' + country
+        postOfficeAddress + ';' + extendedAddress + ';' + street + ';' + locality + ';' + region + ';' + postalCode + ';' + country
     }
 
     public func setAddressType(addressType: DeliveryType) {

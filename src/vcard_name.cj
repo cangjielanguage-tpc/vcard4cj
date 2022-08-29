@@ -1,3 +1,5 @@
+package com.wqy.vcard
+
 public class VCardName <: ToString {
     var familyName: String
     var givenName: String
