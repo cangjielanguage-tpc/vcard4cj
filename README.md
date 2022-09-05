@@ -324,7 +324,7 @@ main () {
     vcard.addFormattedName("Darth Vader")
     vcard.saveToVCF("vader.vcf")
 }
-
+```
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 
