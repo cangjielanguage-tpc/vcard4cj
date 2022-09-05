@@ -1,4 +1,4 @@
-package com.wqy.vcard
+package vcard
 
 public enum EmailType <: ToString {
     AOL | AppleLink | ATTMail | CIS | eWorld | INTERNET | IBMMail | MCIMail | POWERSHARE | PRODIGY | TLX | X400

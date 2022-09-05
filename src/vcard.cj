@@ -1,4 +1,4 @@
-package com.wqy.vcard
+package vcard
 
 from std import io.*
 from std import collection.*
@@ -66,16 +66,16 @@ public class VCard {
         content.put("LOGO;ENCODING=BASE64;TYPE=JPEG:", img)
     }
 
-    public func addOrganizationalName(name!: String = "") {
+    public func addOrganizationalName(name: String) {
         content.put("ORG:", name)
     }
 
     public func getFormattedName() {
-        content.get("N")
+        content.get("FN")
     }
 
     public func getName() {
-        let fn = content.get("FN").getOrThrow()
+        let fn = content.get("N").getOrThrow()
         let fns = fn.split(';')
         try {
             VCardName(
@@ -90,14 +90,13 @@ public class VCard {
         }
     }
 
-    public func getPhotograph() {
-        var photo = content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG").getOrThrow()
-        MediaUtility.decodeBase64ToImage(photo)
+    public func getPhotograph(path!: String = "image.jpg") {
+        MediaUtility.decodeBase64ToImage(content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG").getOrThrow(), path: path)
     }
 
     public func getBirthdate() {
         let dateStr = content.get("BDAY").getOrThrow()
-        Time.parse(dateStr,"yyyyMMdd")
+        Time.parse(dateStr, "yyyyMMdd")
     }
 
     public func getAddress(addressType: DeliveryType) {
@@ -147,8 +146,8 @@ public class VCard {
         content.get("ROLE")
     }
 
-    public func getOrganizationLogo() {
-        content.get("LOGO;ENCODING=BASE64;TYPE=JPEG")
+    public func getOrganizationLogo(path!: String = "image.jpg") {
+        MediaUtility.decodeBase64ToImage(content.get("LOGO;ENCODING=BASE64;TYPE=JPEG").getOrThrow(), path: path)
     }
 
     public func getOrganizationName() {
@@ -186,7 +185,7 @@ public class VCard {
         if (stream.openFile()) {
             if (stream.canRead()) {
                 let temp = stream.readAllText()
-                let items = temp.split("\r\n",removeEmpty:true)
+                let items = temp.split("\r\n", removeEmpty: true)
                 content.clear()
                 for (item in items) {
                     let keyValue = item.split(':')

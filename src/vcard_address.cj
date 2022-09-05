@@ -1,4 +1,4 @@
-package com.wqy.vcard
+package vcard
 
 public class VCardAddress <: ToString {
     var addressType: DeliveryType
@@ -71,34 +71,34 @@ public class VCardAddress <: ToString {
     }
 
     public func getAddressType() {
-        this.addressType
+        addressType
     }
 
     public func getPostOfficeAddress() {
-        this.postOfficeAddress
+        postOfficeAddress
     }
 
     public func getExtendedAddress() {
-        this.extendedAddress
+        extendedAddress
     }
 
     public func getStreet() {
-        this.street
+        street
     }
 
     public func getLocality() {
-        this.locality
+        locality
     }
 
     public func getRegion() {
-        this.region
+        region
     }
 
     public func getPostalCode() {
-        this.postalCode
+        postalCode
     }
 
     public func getCountry() {
-        this.country
+        country
     }
 }

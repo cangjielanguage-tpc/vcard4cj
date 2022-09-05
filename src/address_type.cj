@@ -1,4 +1,4 @@
-package com.wqy.vcard
+package vcard
 
 public enum DeliveryType <: ToString {
     DOM | INTL | POSTAL | PARCEL | HOME | WORK

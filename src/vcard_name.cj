@@ -1,4 +1,4 @@
-package com.wqy.vcard
+package vcard
 
 public class VCardName <: ToString {
     var familyName: String
