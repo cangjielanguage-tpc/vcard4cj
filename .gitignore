@@ -1,5 +1,9 @@
 .git/
 .gitee/
 .vscode/
-bin/
-output/
+.idea/
+build
+ci_lib
+ci_test
+bin
+module-resolve.json

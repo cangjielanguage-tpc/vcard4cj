@@ -1,15 +1,13 @@
 {
-	"help": false,
-	"debug": false,
-	"verbose": false,
-	"coverage": true,
-	"serial": false,
-	"alias": "",
-	"cross": "",
-	"cjc_version": "0.31.4",
-	"organization": "wqy",
+	"cjc_version": "0.33.3",
+	"organization": "kool",
 	"name": "vcard",
 	"description": "A third party library that process the v-card",
-	"version": "0.0.1",
-	"output_type": "executable"
+	"version": "1.0.0",
+	"requires": {},
+	"package_requires": {},
+	"foreign_requires": {},
+	"output_type": "dynamic",
+	"command_option": ""
+	
 }

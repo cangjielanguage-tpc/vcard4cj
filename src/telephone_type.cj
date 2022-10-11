@@ -1,8 +1,23 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * The file declars the TelephoneType class.
+ */
+ 
 package vcard
 
 public enum TelephoneType <: ToString {
     PREF | WORK | HOME | VOICE | FAX | MSG | CELL | PAGER | BBS | MODEM | CAR | ISDN | VIDEO
 
+    /**
+     * The Function is toString
+     *
+     * 
+     * @since 0.33.3
+     */
     public override func toString() {
         match (this) {
             case PREF => "PREF"

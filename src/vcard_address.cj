@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * The file declars the VCardAddress class.
+ */
+ 
 package vcard
 
 public class VCardAddress <: ToString {
@@ -34,6 +43,12 @@ public class VCardAddress <: ToString {
         addressType.toString()
     }
 
+    /**
+     * The Function is toString
+     *
+     * 
+     * @since 0.33.3
+     */
     public override func toString() {
         postOfficeAddress + ';' + extendedAddress + ';' + street + ';' + locality + ';' + region + ';' + postalCode + ';' + country
     }

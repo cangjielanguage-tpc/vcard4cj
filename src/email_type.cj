@@ -1,15 +1,30 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * The file declars the EmailType class.
+ */
+
 package vcard
 
 public enum EmailType <: ToString {
-    AOL | AppleLink | ATTMail | CIS | eWorld | INTERNET | IBMMail | MCIMail | POWERSHARE | PRODIGY | TLX | X400
+    AOL | AppleLink | ATTMail | CIS | EWorld | INTERNET | IBMMail | MCIMail | POWERSHARE | PRODIGY | TLX | X400
 
+    /**
+     * The Function is toString
+     *
+     * 
+     * @since 0.33.3
+     */
     public override func toString(){
         match (this) {
             case AOL => "AOL"
             case AppleLink => "AppleLink"
             case ATTMail => "ATTMail"
             case CIS => "CIS"
-            case eWorld => "eWorld"
+            case EWorld => "eWorld"
             case INTERNET => "INTERNET"
             case IBMMail => "IBMMail"
             case MCIMail => "MCIMail"
