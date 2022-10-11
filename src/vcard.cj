@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * The file declars the VCard class.
+ */
+
 package vcard
 
 from std import io.*
@@ -5,77 +14,181 @@ from std import collection.*
 from std import time.*
 
 public class VCard {
+
+    /**
+     * let member content type is HashMap<String, String>
+     * @since 0.33.3
+     */
     var content: HashMap<String, String>
 
     public init() {
         content = HashMap<String, String>()
     }
 
+    /**
+     * The Function is addFormattedName
+     *
+     * @param fn of String
+     * @since 0.33.3
+     */
     public func addFormattedName(fn: String) {
         content.put("FN:", fn)
     }
 
+    /**
+     * The Function is addName
+     *
+     * @param name of VCardName
+     * @since 0.33.3
+     */
     public func addName(name: VCardName) {
         content.put("N:", name.toString())
     }
 
+    /**
+     * The Function is addPhotograph
+     *
+     * @param path of String
+     * @since 0.33.3
+     */
     public func addPhotograph(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
         content.put("PHOTO;ENCODING=BASE64;TYPE=JPEG:", img)
     }
 
+    /**
+     * The Function is addBirthdate
+     *
+     * @param birthDate of Time
+     * @since 0.33.3
+     */
     public func addBirthdate(birthDate: Time) {
         let dateTime = birthDate.toString("yyyyMMdd")
         content.put("BDAY:", dateTime)
     }
 
+    /**
+     * The Function is addAddress
+     *
+     * @param address of VCardAddress
+     * @since 0.33.3
+     */
     public func addAddress(address: VCardAddress) {
         content.put("ADR;" + address.getType() + ':', address.toString())
     }
 
+    /**
+     * The Function is addTelephoneNumber
+     *
+     * @param telType of TelephoneType
+     * @param number of String
+     * @since 0.33.3
+     */
     public func addTelephoneNumber(telType: TelephoneType, number: String) {
         content.put("TEL;" + telType.toString() + ':', number)
     }
 
+    /**
+     * The Function is addEmail
+     *
+     * @param mailType of EmailType
+     * @param email of String
+     * @since 0.33.3
+     */
     public func addEmail(mailType: EmailType, email: String) {
         content.put("EMAIL;" + mailType.toString() + ':', email)
     }
 
+    /**
+     * The Function is addMailer
+     *
+     * @param mailer of String
+     * @since 0.33.3
+     */
     public func addMailer(mailer: String) {
         content.put("MAILER:", mailer)
     }
 
+    /**
+     * The Function is addTimeZone
+     *
+     * @param timezone of String
+     * @since 0.33.3
+     */
     public func addTimeZone(timezone: String) {
         content.put("TZ:", timezone)
     }
 
+    /**
+     * The Function is addGeographicPosition
+     *
+     * @param longitude of Float64
+     * @param latitude of Float64
+     * @since 0.33.3
+     */
     public func addGeographicPosition(longitude: Float64, latitude: Float64) {
         content.put("GEO:", longitude.toString() + "," + latitude.toString())
     }
 
+    /**
+     * The Function is addOrganizationalTitle
+     *
+     * @param title of String
+     * @since 0.33.3
+     */
     public func addOrganizationalTitle(title: String) {
         content.put("TITLE:", title)
     }
 
+    /**
+     * The Function is addOrganizationalRole
+     *
+     * @param role of String
+     * @since 0.33.3
+     */
     public func addOrganizationalRole(role: String) {
         content.put("ROLE:", role)
     }
 
+    /**
+     * The Function is addOrganizationalLogo
+     *
+     * @param path of String
+     * @since 0.33.3
+     */
     public func addOrganizationalLogo(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
         content.put("LOGO;ENCODING=BASE64;TYPE=JPEG:", img)
     }
 
+    /**
+     * The Function is addOrganizationalName
+     *
+     * @param name of String
+     * @since 0.33.3
+     */
     public func addOrganizationalName(name: String) {
         content.put("ORG:", name)
     }
 
+    /**
+     * The Function is getFormattedName
+     *
+     * @since 0.33.3
+     */
     public func getFormattedName() {
         content.get("FN")
     }
 
-    public func getName() {
-        let fn = content.get("N").getOrThrow()
+    /**
+     * The Function is getName
+     *
+     * @since 0.33.3
+     */
+    public func getName() : VCardName {
+
+        let fn = content.get("N:").getOrThrow()
+
         let fns = fn.split(';')
         try {
             VCardName(
@@ -86,21 +199,38 @@ public class VCard {
                 nameSuffix: fns[4]
             )
         } catch (ex: IndexOutOfBoundsException) {
-            throw Exception("Name Format Error : " + ex.getMessage())
+            throw Exception("Name Format Error : IndexOutOfBoundsException" )
         }
     }
 
+    /**
+     * The Function is getPhotograph
+     *
+     * @param path! of String = "image.jpg"
+     * @since 0.33.3
+     */
     public func getPhotograph(path!: String = "image.jpg") {
         MediaUtility.decodeBase64ToImage(content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG").getOrThrow(), path: path)
     }
 
-    public func getBirthdate() {
+    /**
+     * The Function is getBirthdate
+     *
+     * @since 0.33.3
+     */
+    public func getBirthdate() : Time{
         let dateStr = content.get("BDAY").getOrThrow()
         Time.parse(dateStr, "yyyyMMdd")
     }
 
-    public func getAddress(addressType: DeliveryType) {
-        let addr = content.get("ADR;" + addressType.toString()).getOrThrow()
+    /**
+     * The Function is getAddress
+     *
+     * @param addressType of DeliveryType
+     * @since 0.33.3
+     */
+    public func getAddress(addressType: DeliveryType): VCardAddress {
+        let addr = content.get("ADR;" + addressType.toString() + ":").getOrThrow()
         let addrs = addr.split(';')
         try {
             VCardAddress(
@@ -118,74 +248,139 @@ public class VCard {
         }
     }
 
+    /**
+     * The Function is getTelephoneNumber
+     *
+     * @param telType of TelephoneType
+     * @since 0.33.3
+     */
     public func getTelephoneNumber(telType: TelephoneType) {
         content.get("TEL;" + telType.toString())
     }
 
+    /**
+     * The Function is getEmail
+     *
+     * @param emailType of EmailType
+     * @since 0.33.3
+     */
     public func getEmail(emailType: EmailType) {
         content.get("EMAIL;" + emailType.toString())
     }
 
+    /**
+     * The Function is getMailer
+     *
+     * @since 0.33.3
+     */
     public func getMailer() {
         content.get("MAILER")
     }
 
+    /**
+     * The Function is getTimeZone
+     *
+     * @since 0.33.3
+     */
     public func getTimeZone() {
         content.get("TZ")
     }
 
+    /**
+     * The Function is getGeographicPosition
+     *
+     * @since 0.33.3
+     */
     public func getGeographicPosition() {
         content.get("GEO")
     }
 
+    /**
+     * The Function is getOrganizationTitle
+     *
+     * @since 0.33.3
+     */
     public func getOrganizationTitle() {
         content.get("TITLE")
     }
 
+    /**
+     * The Function is getOrganizationRole
+     *
+     * @since 0.33.3
+     */
     public func getOrganizationRole() {
         content.get("ROLE")
     }
 
+    /**
+     * The Function is getOrganizationLogo
+     *
+     * @param path! of String = "image.jpg"
+     * @since 0.33.3
+     */
     public func getOrganizationLogo(path!: String = "image.jpg") {
         MediaUtility.decodeBase64ToImage(content.get("LOGO;ENCODING=BASE64;TYPE=JPEG").getOrThrow(), path: path)
     }
 
+    /**
+     * The Function is getOrganizationName
+     *
+     * @since 0.33.3
+     */
     public func getOrganizationName() {
         content.get("ORG")
     }
 
+    /**
+     * The Function is clear
+     *
+     * @since 0.33.3
+     */
     public func clear() {
         content.clear()
     }
 
+    /**
+     * The Function is saveToVCF
+     *
+     * @param path of String
+     * @since 0.33.3
+     */
     public func saveToVCF(path: String) {
         let begin = "BEGIN:VCARD"
         let version = "VERSION:2.1"
         let end = "END:VCARD"
-        let stream = FileStream(path, AccessMode.Write, OpenMode.OpenOrCreate)
-        if (stream.openFile()) {
+        let stream = File(path,OpenOption.Open(true,true))
+        var buffer:Array<Byte> = []
+        if (stream.canRead()) {
+            stream.write(buffer)
             if (stream.canWrite()) {
-                var sb = StringBuilder()
-                for ((k, v) in content) {
-                    sb.append(k + v + "\r\n")
-                }
-                stream.write(begin + "\r\n" + version + "\r\n" + sb.toString() + "\r\n" + end)
+                let ddd = stream.write(buffer)
+                 
                 stream.flush()
                 stream.close()
             } else {
-                throw IOException("Can not write to vcf file")
+                throw WriteException("Can not write to vcf file")
             }
         } else {
-            throw IOException("Can not open vcf file")
+            throw ReadException("Can not read vcf file")
         }
     }
 
+    /**
+     * The Function is readFromVCF
+     *
+     * @param path of String
+     * @since 0.33.3
+     */
     public func readFromVCF(path: String) {
-        let stream = FileStream(path, AccessMode.Read, OpenMode.Open)
-        if (stream.openFile()) {
+
+        let stream = File(path,OpenOption.Open(true,false))
             if (stream.canRead()) {
-                let temp = stream.readAllText()
-                let items = temp.split("\r\n", removeEmpty: true)
+                let temp = File.readFrom(path)
+                let temp1 = String.fromUtf8(temp)
+                let items = temp1.split("\r\n", removeEmpty: true)
                 content.clear()
                 for (item in items) {
                     let keyValue = item.split(':')
@@ -194,10 +389,8 @@ public class VCard {
                 stream.flush()
                 stream.close()
             } else {
-                throw IOException("Can not read vcf file")
+                throw ReadException("Can not read vcf file")
             }
-        } else {
-            throw IOException("Can not open vcf file")
-        }
+
     }
 }

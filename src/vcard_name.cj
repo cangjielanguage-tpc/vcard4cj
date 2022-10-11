@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * The file declars the VCardName class.
+ */
+ 
 package vcard
 
 public class VCardName <: ToString {
@@ -20,6 +29,13 @@ public class VCardName <: ToString {
         this.namePrefix = namePrefix
         this.nameSuffix = nameSuffix
     }
+
+    /**
+     * The Function is toString
+     *
+     * 
+     * @since 0.33.3
+     */
 
     public override func toString() {
         familyName + ';' + givenName + ';' + setitionalNames + ';' + namePrefix + ';' + nameSuffix
