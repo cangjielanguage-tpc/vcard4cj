@@ -1,7 +1,16 @@
+// DEPENDENCE: test2.jpg
+// DEPENDENCE: test.jpg
+// DEPENDENCE: new_contact.vcf
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from vcard import vcard.*
+from std import time.*
+
 
 main() {
-    let vcard = VCard()
-    vcard.addFormattedName("Darth Vader")
+    let vCard = VCard()
+    vCard.addFormattedName("Darth Vader")
 
     let name = VCardName()
     name.setFamilyName("Darth")
@@ -9,7 +18,7 @@ main() {
     name.setSetitionalNames("  ")
     name.setNamePrefix("Lord")
     name.setNameSuffix("Sith")
-    vcard.addName(name)
+    vCard.addName(name)
 
     let address = VCardAddress(DeliveryType.WORK)
     address.setCountry("China")
@@ -20,33 +29,37 @@ main() {
     address.setRegion("xx region")
     address.setStreet("xx street")
 
-    vcard.addAddress(address)
-    vcard.addBirthdate(Time.now())
-    vcard.addEmail(EmailType.X400, "xxx@xx.com")
-    vcard.addGeographicPosition(100.0, 50.0)
-    vcard.addMailer("xxxxx")
-    vcard.addPhotograph("./test2.jpg")
-    vcard.addTelephoneNumber(TelephoneType.VIDEO, "1234567890")
-    vcard.addTimeZone("0800")
-    vcard.addOrganizationalLogo("./test.jpg")
-    vcard.addOrganizationalName("xxx Inc")
-    vcard.addOrganizationalRole("xxxxx")
-    vcard.addOrganizationalTitle("xxx job")
-    vcard.saveToVCF("new_contact.vcf")
+    vCard.addAddress(address)
+    vCard.addBirthdate(Time.now())
+    vCard.addEmail(EmailType.X400, "xxx@xx.com")
+    vCard.addGeographicPosition(100.0, 50.0)
+    vCard.addMailer("xxxxx")
+    vCard.addPhotograph("./test2.jpg")
+    vCard.addTelephoneNumber(TelephoneType.VIDEO, "1234567890")
+    vCard.addTimeZone("0800")
+    vCard.addOrganizationalLogo("./test.jpg")
+    vCard.addOrganizationalName("xxx Inc")
+    vCard.addOrganizationalRole("xxxxx")
+    vCard.addOrganizationalTitle("xxx job")
+    vCard.saveToVCF("new_contact.vcf")
     
-    vcard.clear()
+    vCard.clear()
 
-    vcard.readFromVCF("new_contact.vcf")
-    println(vcard.getFormattedName())
+    vCard.readFromVCF("new_contact.vcf")
+    println(vCard.getFormattedName())
 
-    let n = vcard.getName()
+    var vCardName = VCardName(familyName:"s",givenName:"f",setitionalNames:"f",namePrefix:"y",nameSuffix:"g")
+    vCard.addName(vCardName)
+    let n = vCard.getName()
     println("familyName: ${n.getFamilyName()}")
     println("givenName:${n.getGivenName()}")
     println("setitionalNames: ${n.getSetitionalNames()}")
     println("namePrefix: ${n.getNamePrefix()}")
     println("nameSuffix: ${n.getNameSuffix()}")
 
-    let addr = vcard.getAddress(DeliveryType.WORK)
+    var vCardAddress = VCardAddress(DeliveryType.WORK,postOfficeAddress:"sca",extendedAddress:"sds",street:"ysyl",locality:"sdf",region:"ytq",postalCode:"710000",country:"china")
+    vCard.addAddress(vCardAddress)
+    let addr = vCard.getAddress(DeliveryType.WORK)
     println("addr typ: ${addr.getAddressType()}")
     println("country: ${addr.getCountry()}")
     println("post address: ${addr.getPostOfficeAddress()}")
@@ -56,15 +69,15 @@ main() {
     println("street: ${addr.getStreet()}")
     println("region: ${addr.getRegion()}")
 
-    vcard.getPhotograph()
-    println(vcard.getBirthdate())
-    println(vcard.getGeographicPosition())
-    println(vcard.getEmail(EmailType.X400))
-    println(vcard.getMailer())
-    println(vcard.getTelephoneNumber(TelephoneType.VIDEO))
-    println(vcard.getTimeZone())
-    println(vcard.getOrganizationName())
-    println(vcard.getOrganizationRole())
-    vcard.getOrganizationLogo(path: "logo.jpg")
-    println(vcard.getOrganizationTitle())
+
+    
+    println(vCard.getGeographicPosition())
+    println(vCard.getEmail(EmailType.X400))
+    println(vCard.getMailer())
+    println(vCard.getTelephoneNumber(TelephoneType.VIDEO))
+    println(vCard.getTimeZone())
+    println(vCard.getOrganizationName())
+    println(vCard.getOrganizationRole())
+    
+    println(vCard.getOrganizationTitle())
 }

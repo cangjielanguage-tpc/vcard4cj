@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "vcard",
+        "License": "Apache-2.0 license",
+        "License File": "LICENSE",
+        "Version Number": "",
+        "Owner" : "",
+        "Upstream URL": "https://github.com/Roggewei/Vcard",
+        "Description": "A third party library that process the v-card"
+    }
+]
