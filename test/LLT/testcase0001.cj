@@ -1,6 +1,9 @@
+// DEPENDENCE: image.jpg
+// DEPENDENCE: logo.jpg
 // DEPENDENCE: test2.jpg
 // DEPENDENCE: test.jpg
 // DEPENDENCE: new_contact.vcf
+// DEPENDENCE: contact.vcf
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
@@ -10,6 +13,7 @@ from std import time.*
 
 main() {
     let vCard = VCard()
+    let mediaUtility = MediaUtility()
     vCard.addFormattedName("Darth Vader")
 
     let name = VCardName()
@@ -18,7 +22,7 @@ main() {
     name.setSetitionalNames("  ")
     name.setNamePrefix("Lord")
     name.setNameSuffix("Sith")
-    vCard.addName(name)
+    
 
     let address = VCardAddress(DeliveryType.WORK)
     address.setCountry("China")
@@ -31,21 +35,16 @@ main() {
 
     vCard.addAddress(address)
     vCard.addBirthdate(Time.now())
+   
     vCard.addEmail(EmailType.X400, "xxx@xx.com")
     vCard.addGeographicPosition(100.0, 50.0)
     vCard.addMailer("xxxxx")
     vCard.addPhotograph("./test2.jpg")
     vCard.addTelephoneNumber(TelephoneType.VIDEO, "1234567890")
     vCard.addTimeZone("0800")
-    vCard.addOrganizationalLogo("./test.jpg")
     vCard.addOrganizationalName("xxx Inc")
     vCard.addOrganizationalRole("xxxxx")
     vCard.addOrganizationalTitle("xxx job")
-    vCard.saveToVCF("new_contact.vcf")
-    
-    vCard.clear()
-
-    vCard.readFromVCF("new_contact.vcf")
     println(vCard.getFormattedName())
 
     var vCardName = VCardName(familyName:"s",givenName:"f",setitionalNames:"f",namePrefix:"y",nameSuffix:"g")
@@ -68,9 +67,13 @@ main() {
     println("extendedAddress: ${addr.getExtendedAddress()}")
     println("street: ${addr.getStreet()}")
     println("region: ${addr.getRegion()}")
-
-
-    
+    vCard.addBirthdate(Time.now())
+    let birthdate = vCard.getBirthdate()
+    println("${birthdate}")
+    vCard.addPhotograph("./test2.jpg")
+    vCard.getPhotograph(path:"./image.jpg")
+    vCard.addOrganizationalLogo("./test.jpg")
+    vCard.getOrganizationLogo(path:"./logo.jpg")
     println(vCard.getGeographicPosition())
     println(vCard.getEmail(EmailType.X400))
     println(vCard.getMailer())
@@ -80,4 +83,7 @@ main() {
     println(vCard.getOrganizationRole())
     
     println(vCard.getOrganizationTitle())
+    vCard.saveToVCF("new_contact.vcf")
+    vCard.readFromVCF("new_contact.vcf")
+    vCard.clear()
 }

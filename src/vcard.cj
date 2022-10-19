@@ -19,7 +19,7 @@ public class VCard {
      * let member content type is HashMap<String, String>
      * @since 0.33.3
      */
-    var content: HashMap<String, String>
+    public var content: HashMap<String, String>
 
     public init() {
         content = HashMap<String, String>()
@@ -177,7 +177,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getFormattedName() {
-        content.get("FN")
+        content.get("FN:")
     }
 
     /**
@@ -210,7 +210,8 @@ public class VCard {
      * @since 0.33.3
      */
     public func getPhotograph(path!: String = "image.jpg") {
-        MediaUtility.decodeBase64ToImage(content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG").getOrThrow(), path: path)
+        MediaUtility.decodeBase64ToImage(content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG:").getOrThrow(), path: path)
+        
     }
 
     /**
@@ -218,8 +219,8 @@ public class VCard {
      *
      * @since 0.33.3
      */
-    public func getBirthdate() : Time{
-        let dateStr = content.get("BDAY").getOrThrow()
+    public func getBirthdate() {
+        let dateStr = content.get("BDAY:").getOrThrow()
         Time.parse(dateStr, "yyyyMMdd")
     }
 
@@ -274,7 +275,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getMailer() {
-        content.get("MAILER")
+        content.get("MAILER:")
     }
 
     /**
@@ -283,7 +284,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getTimeZone() {
-        content.get("TZ")
+        content.get("TZ:")
     }
 
     /**
@@ -292,7 +293,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getGeographicPosition() {
-        content.get("GEO")
+        content.get("GEO:")
     }
 
     /**
@@ -301,7 +302,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getOrganizationTitle() {
-        content.get("TITLE")
+        content.get("TITLE:")
     }
 
     /**
@@ -310,7 +311,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getOrganizationRole() {
-        content.get("ROLE")
+        content.get("ROLE:")
     }
 
     /**
@@ -320,7 +321,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getOrganizationLogo(path!: String = "image.jpg") {
-        MediaUtility.decodeBase64ToImage(content.get("LOGO;ENCODING=BASE64;TYPE=JPEG").getOrThrow(), path: path)
+        MediaUtility.decodeBase64ToImage(content.get("LOGO;ENCODING=BASE64;TYPE=JPEG:").getOrThrow(), path: path)
     }
 
     /**
@@ -329,7 +330,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getOrganizationName() {
-        content.get("ORG")
+        content.get("ORG:")
     }
 
     /**
@@ -352,12 +353,17 @@ public class VCard {
         let version = "VERSION:2.1"
         let end = "END:VCARD"
         let stream = File(path,OpenOption.Open(true,true))
-        var buffer:Array<Byte> = []
         if (stream.canRead()) {
-            stream.write(buffer)
             if (stream.canWrite()) {
-                let ddd = stream.write(buffer)
-                 
+                var sb = StringBuilder()
+                for((k,v)in content){
+                    sb.append(k+v+"\r\n")
+                } 
+                let sbString = begin + "\r\n" + version + "\r\n" + sb.toString() + "\r\n" + end
+                
+                let sbBytes = sbString.toUtf8Array()
+                
+                stream.write(sbBytes)
                 stream.flush()
                 stream.close()
             } else {
@@ -383,8 +389,8 @@ public class VCard {
                 let items = temp1.split("\r\n", removeEmpty: true)
                 content.clear()
                 for (item in items) {
-                    let keyValue = item.split(':')
-                    content.put(keyValue[0], keyValue[1])
+                    let keyValue = item.split(':',2)
+                    content.put(keyValue[0]+":", keyValue[1])
                 }
                 stream.flush()
                 stream.close()
