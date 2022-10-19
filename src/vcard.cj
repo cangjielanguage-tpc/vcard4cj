@@ -397,6 +397,5 @@ public class VCard {
             } else {
                 throw ReadException("Can not read vcf file")
             }
-
     }
 }
