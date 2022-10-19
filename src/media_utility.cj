@@ -13,7 +13,7 @@ from encoding import base64.*
 from std import io.*
 from std import fs.*
 
-class MediaUtility {
+public class MediaUtility {
     /**
      * The Function is encodeImageToBase64
      *
@@ -22,18 +22,18 @@ class MediaUtility {
      * @since 0.33.3
      */
 
-    public static func encodeImageToBase64(path: String) {
+    public static func encodeImageToBase64(path: String):String {
         let stream = File(path,OpenOption.Open(true,true))
         let bytes: Array<Byte>
             if (stream.canRead()) {
                 bytes = File.readFrom(path)
                 stream.flush()
                 stream.close()
-                toBase64String(bytes)
+                return toBase64String(bytes)
             } else {
                 throw Exception("Failed to Read the image")
             }
-
+        
     }
     
     /**
