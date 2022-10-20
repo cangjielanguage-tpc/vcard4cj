@@ -14,12 +14,13 @@ MIT License
 
 
 
-| Permissions    | Limitations |
-| -------------- | ----------- |
-| Commercial use | Liability   |
-| Modification   | Warranty    |
-| Distribution   |             |
-| Private use    |             |
+| Permissions    | Limitations    |
+| -------------- | -------------- |
+| Commercial use | Trademark use  |
+| Modification   | Liability      |
+| Distribution   | Warranty       |
+| Patent use     |                |
+| Private use    |                |
 
 **4 依赖分析**
 
@@ -108,13 +109,36 @@ MIT License
 
 **展示示例**
 
-```
+文件保存读取示例
+
+```cangjie
+from std import time.*
+from vcard import vcard.*
 main () {
     let vcard = VCard()
     vcard.addFormattedName("Darth Vader")
+    vCard.addEmail(EmailType.X400, "xxx@xx.com")
     vcard.saveToVCF("vader.vcf")
+    vCard.readFromVCF("vader.vcf")
+    var vCardName = VCardName(familyName:"张",givenName:"三",setitionalNames:"小张",namePrefix:"",nameSuffix:"")
+    vCard.addName(vCardName)
+    let n = vCard.getName()
+    println(vCard.getFormattedName(FN))
+    println(vCard.getEmail(EmailType.X400))
+    println("familyName: ${n.getFamilyName()}")
+    println("givenName:${n.getGivenName()}")
+    println("setitionalNames: ${n.getSetitionalNames()}")
 }
 ```
+执行结果如下
+```cangjie
+Darth Vader
+xxx@xx.com
+familyName:张
+givenName:三
+setitionalNames:小张
+```
+
 
 ## 参考
 

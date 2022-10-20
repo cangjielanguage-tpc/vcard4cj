@@ -5,7 +5,7 @@
         "License File": "LICENSE",
         "Version Number": "",
         "Owner" : "",
-        "Upstream URL": "https://github.com/Roggewei/Vcard",
+        "Upstream URL": "https://github.com/jeroendesloovere/vcard",
         "Description": "A third party library that process the v-card"
     }
 ]
