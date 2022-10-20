@@ -177,7 +177,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getFormattedName() {
-        content.get("FN:")
+        content.get("FN:").getOrThrow()
     }
 
     /**
@@ -256,7 +256,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getTelephoneNumber(telType: TelephoneType) {
-        content.get("TEL;" + telType.toString())
+        content.get("TEL;" + telType.toString() + ':').getOrThrow()
     }
 
     /**
@@ -266,7 +266,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getEmail(emailType: EmailType) {
-        content.get("EMAIL;" + emailType.toString())
+        content.get("EMAIL;" + emailType.toString() + ':').getOrThrow()
     }
 
     /**
@@ -275,7 +275,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getMailer() {
-        content.get("MAILER:")
+        content.get("MAILER:").getOrThrow()
     }
 
     /**
@@ -284,7 +284,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getTimeZone() {
-        content.get("TZ:")
+        content.get("TZ:").getOrThrow()
     }
 
     /**
@@ -293,7 +293,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getGeographicPosition() {
-        content.get("GEO:")
+        content.get("GEO:").getOrThrow()
     }
 
     /**
@@ -302,7 +302,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getOrganizationTitle() {
-        content.get("TITLE:")
+        content.get("TITLE:").getOrThrow()
     }
 
     /**
@@ -311,7 +311,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getOrganizationRole() {
-        content.get("ROLE:")
+        content.get("ROLE:").getOrThrow()
     }
 
     /**
@@ -330,7 +330,7 @@ public class VCard {
      * @since 0.33.3
      */
     public func getOrganizationName() {
-        content.get("ORG:")
+        content.get("ORG:").getOrThrow()
     }
 
     /**
