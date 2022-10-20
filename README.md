@@ -43,12 +43,16 @@ VCard库，主要用来解析VCard文件(vcf)
 ├── README.md
 ├── doc
 │   ├── assets     
+│   ├── cjov     
+│   ├── api.md     
 │   ├── design.md  
+│   ├── framework-roadmap-logo.pptx  
 │   ├── proposal.md
 │   └── xxx_lib.md 
 ├── src
 │   ├── address_type.cj
 |   ├── email_type.cj
+|   ├── exception.cj
 |   ├── media_utility.cj
 |   ├── telephone_type.cj
 |   ├── vcard_address.cj
@@ -75,7 +79,7 @@ VCard库，主要用来解析VCard文件(vcf)
 添加联系人姓名
 
 ```cangjie
-func addName(): Option
+func addName(name: VCardName): Option
 ```
 
 ##### func addFormattedName
@@ -83,7 +87,7 @@ func addName(): Option
 添加联系人姓名，与前者不同的是，这里添加的是固定格式的姓名
 
 ```cangjie
-func addFormattedName(): Option
+func addFormattedName(fn: String): Option
 ```
 
 ##### func addPhotograph
@@ -235,7 +239,7 @@ func getEmail(emailType: EmailType): Option
 获取联系人电子邮件程序
 
 ```cangjie
-func getName(): Option
+func getMailer(): Option
 ```
 ##### func getTimeZone
 
@@ -307,23 +311,43 @@ func readFromVCF(path: String): Unit
 ### 编译
 
 编译描述和具体shell命令
+设置好cjc和cpm的编译环境
 
 ```shell
-cpm update
-cpm build
+python3 ci_test/main.py build
+python3 ci_test/main.py test
 ```
 
-### xx示例
+### 使用示例
 
-示例描述
+文件保存读取示例
 
 ```cangjie
-
+from std import time.*
+from vcard import vcard.*
 main () {
     let vcard = VCard()
     vcard.addFormattedName("Darth Vader")
+    vCard.addEmail(EmailType.X400, "xxx@xx.com")
     vcard.saveToVCF("vader.vcf")
+    vCard.readFromVCF("vader.vcf")
+    var vCardName = VCardName(familyName:"张",givenName:"三",setitionalNames:"小张",namePrefix:"",nameSuffix:"")
+    vCard.addName(vCardName)
+    let n = vCard.getName()
+    println(vCard.getFormattedName(FN))
+    println(vCard.getEmail(EmailType.X400))
+    println("familyName: ${n.getFamilyName()}")
+    println("givenName:${n.getGivenName()}")
+    println("setitionalNames: ${n.getSetitionalNames()}")
 }
+```
+执行结果如下
+```cangjie
+Darth Vader
+xxx@xx.com
+familyName:张
+givenName:三
+setitionalNames:小张
 ```
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
