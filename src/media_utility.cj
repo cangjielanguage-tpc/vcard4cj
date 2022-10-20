@@ -45,7 +45,7 @@ public class MediaUtility {
      */
     public static func decodeBase64ToImage(base64: String, path!: String = "image.jpg") {
         let bytes = fromBase64String(base64).getOrThrow()
-        let stream = File(path,OpenOption.Open(true,true))
+        let stream = File(path,OpenOption.CreateOrTruncate(true))
             if (stream.canWrite()) {
                 stream.write(bytes)
                 stream.flush()
