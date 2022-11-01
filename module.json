@@ -3,7 +3,7 @@
 	"organization": "kool",
 	"name": "vcard",
 	"description": "A third party library that process the v-card",
-	"version": "1.0.0",
+	"version": "0.0.1",
 	"requires": {},
 	"package_requires": {},
 	"foreign_requires": {},

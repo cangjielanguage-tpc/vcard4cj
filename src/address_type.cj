@@ -16,7 +16,7 @@ public enum DeliveryType <: ToString {
      * The Function is toString
      *
      * 
-     * @since 0.33.3
+     * @since 0.34.3
      */
     public override func toString() {
         match (this) {

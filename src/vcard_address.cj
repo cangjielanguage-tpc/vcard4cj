@@ -47,7 +47,7 @@ public class VCardAddress <: ToString {
      * The Function is toString
      *
      * 
-     * @since 0.33.3
+     * @since 0.34.3
      */
     public override func toString() {
         postOfficeAddress + ';' + extendedAddress + ';' + street + ';' + locality + ';' + region + ';' + postalCode + ';' + country
