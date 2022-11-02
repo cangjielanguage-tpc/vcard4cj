@@ -14,7 +14,7 @@ public class ReadException <: Exception {
     /**
      * The Function is init constructor
      *
-     * @since 0.32.5
+     * @since 0.34.3
      */
     public init(){
         this("")
@@ -23,7 +23,7 @@ public class ReadException <: Exception {
      * The Function is init constructor
      *
      * @param string of String
-     * @since 0.32.5
+     * @since 0.34.3
      */
     public init(string: String) {
         super("ReadException: \n${string}")
@@ -40,7 +40,7 @@ public class WriteException <: Exception {
     /**
      * The Function is init constructor
      *
-     * @since 0.32.5
+     * @since 0.34.3
      */
     public init(){
         this("")
@@ -49,7 +49,7 @@ public class WriteException <: Exception {
      * The Function is init constructor
      *
      * @param string of String
-     * @since 0.32.5
+     * @since 0.34.3
      */
     public init(string: String) {
         super("WriteException: \n${string}")
