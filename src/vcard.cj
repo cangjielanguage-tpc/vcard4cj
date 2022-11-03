@@ -385,7 +385,7 @@ public class VCard {
         let stream = File(path,OpenOption.Open(true,false))
             if (stream.canRead()) {
                 let temp = File.readFrom(path)
-                let temp1 = String.fromUtf8(temp)
+                let temp1 = unsafe { String.fromUtf8Unchecked(temp) }
                 let items = temp1.split("\r\n", removeEmpty: true)
                 content.clear()
                 for (item in items) {
