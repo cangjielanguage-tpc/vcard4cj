@@ -19,7 +19,7 @@ public class MediaUtility {
      *
      * @param path of String
      * 
-     * @since 0.34.3
+     * @since 0.35.6
      */
 
     public static func encodeImageToBase64(path: String):String {
@@ -41,7 +41,7 @@ public class MediaUtility {
      *
      * @param path of String
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public static func decodeBase64ToImage(base64: String, path!: String = "image.jpg") {
         let bytes = fromBase64String(base64).getOrThrow()
