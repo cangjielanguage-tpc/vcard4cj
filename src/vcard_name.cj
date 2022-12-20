@@ -34,7 +34,7 @@ public class VCardName <: ToString {
      * The Function is toString
      *
      * 
-     * @since 0.34.3
+     * @since 0.35.6
      */
 
     public override func toString() {

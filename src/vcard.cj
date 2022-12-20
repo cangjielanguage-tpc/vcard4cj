@@ -17,7 +17,7 @@ public class VCard {
 
     /**
      * let member content type is HashMap<String, String>
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public var content: HashMap<String, String>
 
@@ -29,7 +29,7 @@ public class VCard {
      * The Function is addFormattedName
      *
      * @param fn of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addFormattedName(fn: String) {
         content.put("FN:", fn)
@@ -39,7 +39,7 @@ public class VCard {
      * The Function is addName
      *
      * @param name of VCardName
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addName(name: VCardName) {
         content.put("N:", name.toString())
@@ -49,7 +49,7 @@ public class VCard {
      * The Function is addPhotograph
      *
      * @param path of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addPhotograph(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
@@ -60,7 +60,7 @@ public class VCard {
      * The Function is addBirthdate
      *
      * @param birthDate of Time
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addBirthdate(birthDate: Time) {
         let dateTime = birthDate.toString("yyyyMMdd")
@@ -71,7 +71,7 @@ public class VCard {
      * The Function is addAddress
      *
      * @param address of VCardAddress
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addAddress(address: VCardAddress) {
         content.put("ADR;" + address.getType() + ':', address.toString())
@@ -82,7 +82,7 @@ public class VCard {
      *
      * @param telType of TelephoneType
      * @param number of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addTelephoneNumber(telType: TelephoneType, number: String) {
         content.put("TEL;" + telType.toString() + ':', number)
@@ -93,7 +93,7 @@ public class VCard {
      *
      * @param mailType of EmailType
      * @param email of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addEmail(mailType: EmailType, email: String) {
         content.put("EMAIL;" + mailType.toString() + ':', email)
@@ -103,7 +103,7 @@ public class VCard {
      * The Function is addMailer
      *
      * @param mailer of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addMailer(mailer: String) {
         content.put("MAILER:", mailer)
@@ -113,7 +113,7 @@ public class VCard {
      * The Function is addTimeZone
      *
      * @param timezone of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addTimeZone(timezone: String) {
         content.put("TZ:", timezone)
@@ -124,7 +124,7 @@ public class VCard {
      *
      * @param longitude of Float64
      * @param latitude of Float64
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addGeographicPosition(longitude: Float64, latitude: Float64) {
         content.put("GEO:", longitude.toString() + "," + latitude.toString())
@@ -134,7 +134,7 @@ public class VCard {
      * The Function is addOrganizationalTitle
      *
      * @param title of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addOrganizationalTitle(title: String) {
         content.put("TITLE:", title)
@@ -144,7 +144,7 @@ public class VCard {
      * The Function is addOrganizationalRole
      *
      * @param role of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addOrganizationalRole(role: String) {
         content.put("ROLE:", role)
@@ -154,7 +154,7 @@ public class VCard {
      * The Function is addOrganizationalLogo
      *
      * @param path of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addOrganizationalLogo(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
@@ -165,7 +165,7 @@ public class VCard {
      * The Function is addOrganizationalName
      *
      * @param name of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func addOrganizationalName(name: String) {
         content.put("ORG:", name)
@@ -174,7 +174,7 @@ public class VCard {
     /**
      * The Function is getFormattedName
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getFormattedName() {
         content.get("FN:").getOrThrow()
@@ -183,7 +183,7 @@ public class VCard {
     /**
      * The Function is getName
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getName() : VCardName {
 
@@ -207,7 +207,7 @@ public class VCard {
      * The Function is getPhotograph
      *
      * @param path! of String = "image.jpg"
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getPhotograph(path!: String = "image.jpg") {
         MediaUtility.decodeBase64ToImage(content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG:").getOrThrow(), path: path)
@@ -217,7 +217,7 @@ public class VCard {
     /**
      * The Function is getBirthdate
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getBirthdate() {
         let dateStr = content.get("BDAY:").getOrThrow()
@@ -228,7 +228,7 @@ public class VCard {
      * The Function is getAddress
      *
      * @param addressType of DeliveryType
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getAddress(addressType: DeliveryType): VCardAddress {
         let addr = content.get("ADR;" + addressType.toString() + ":").getOrThrow()
@@ -253,7 +253,7 @@ public class VCard {
      * The Function is getTelephoneNumber
      *
      * @param telType of TelephoneType
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getTelephoneNumber(telType: TelephoneType) {
         content.get("TEL;" + telType.toString() + ':').getOrThrow()
@@ -263,7 +263,7 @@ public class VCard {
      * The Function is getEmail
      *
      * @param emailType of EmailType
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getEmail(emailType: EmailType) {
         content.get("EMAIL;" + emailType.toString() + ':').getOrThrow()
@@ -272,7 +272,7 @@ public class VCard {
     /**
      * The Function is getMailer
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getMailer() {
         content.get("MAILER:").getOrThrow()
@@ -281,7 +281,7 @@ public class VCard {
     /**
      * The Function is getTimeZone
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getTimeZone() {
         content.get("TZ:").getOrThrow()
@@ -290,7 +290,7 @@ public class VCard {
     /**
      * The Function is getGeographicPosition
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getGeographicPosition() {
         content.get("GEO:").getOrThrow()
@@ -299,7 +299,7 @@ public class VCard {
     /**
      * The Function is getOrganizationTitle
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getOrganizationTitle() {
         content.get("TITLE:").getOrThrow()
@@ -308,7 +308,7 @@ public class VCard {
     /**
      * The Function is getOrganizationRole
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getOrganizationRole() {
         content.get("ROLE:").getOrThrow()
@@ -318,7 +318,7 @@ public class VCard {
      * The Function is getOrganizationLogo
      *
      * @param path! of String = "image.jpg"
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getOrganizationLogo(path!: String = "image.jpg") {
         MediaUtility.decodeBase64ToImage(content.get("LOGO;ENCODING=BASE64;TYPE=JPEG:").getOrThrow(), path: path)
@@ -327,7 +327,7 @@ public class VCard {
     /**
      * The Function is getOrganizationName
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func getOrganizationName() {
         content.get("ORG:").getOrThrow()
@@ -336,7 +336,7 @@ public class VCard {
     /**
      * The Function is clear
      *
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func clear() {
         content.clear()
@@ -346,7 +346,7 @@ public class VCard {
      * The Function is saveToVCF
      *
      * @param path of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func saveToVCF(path: String) {
         let begin = "BEGIN:VCARD"
@@ -378,7 +378,7 @@ public class VCard {
      * The Function is readFromVCF
      *
      * @param path of String
-     * @since 0.34.3
+     * @since 0.35.6
      */
     public func readFromVCF(path: String) {
 
