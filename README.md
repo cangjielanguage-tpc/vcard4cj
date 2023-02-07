@@ -72,9 +72,9 @@ VCard库，主要用来解析VCard文件(vcf)
 
 主要是核心类和成员函数说明
 
-#### class vcard
+class vcard
 
-##### func addName
+func addName
 
 添加联系人姓名
 
@@ -82,7 +82,7 @@ VCard库，主要用来解析VCard文件(vcf)
 func addName(name: VCardName): Option
 ```
 
-##### func addFormattedName
+func addFormattedName
 
 添加联系人姓名，与前者不同的是，这里添加的是固定格式的姓名
 
@@ -90,7 +90,7 @@ func addName(name: VCardName): Option
 func addFormattedName(fn: String): Option
 ```
 
-##### func addPhotograph
+func addPhotograph
 
 添加联系人照片，格式jpg
 
@@ -98,7 +98,7 @@ func addFormattedName(fn: String): Option
 func addPhotograph(path: String): Option
 ```
 
-##### func addBirthdate
+func addBirthdate
 
 添加联系人生日
 
@@ -106,21 +106,21 @@ func addPhotograph(path: String): Option
 func addBirthdate(birthDate: Time): Option
 ```
 
-##### func addAddress
+func addAddress
 
 添加联系人地址
 ```cangjie
 func addAddress(address: VCardAddress): Option
 ```
 
-##### func addTelephoneNumber
+func addTelephoneNumber
 
 添加联系人手机号，需指定类型```TelephoneType```，下同
 ```cangjie
 func aaddTelephoneNumber(telType: TelephoneType, number: String) : Option
 ```
 
-##### func addEmail
+func addEmail
 
 添加联系人电子邮件
 
@@ -128,7 +128,7 @@ func aaddTelephoneNumber(telType: TelephoneType, number: String) : Option
 func addEmail(mailType: EmailType, email: String): Option
 ```
 
-##### func addMailer
+func addMailer
 
 添加联系人邮件程序
 
@@ -136,7 +136,7 @@ func addEmail(mailType: EmailType, email: String): Option
 func addMailer(mailer: String): Option
 ```
 
-##### func addTimeZone
+func addTimeZone
 
 添加联系人时区，格式为HHmm, 例如东八区为0800
 
@@ -144,7 +144,7 @@ func addMailer(mailer: String): Option
 func addTimeZone(timezone: String): Option
 ```
 
-##### func addGeographicPosition
+func addGeographicPosition
 
 添加联系人地理位置，参数是经纬度
 
@@ -152,7 +152,7 @@ func addTimeZone(timezone: String): Option
 func addGeographicPosition(longitude: Float64, latitude: Float64): Option
 ```
 
-##### func addOrganizationalTitle
+func addOrganizationalTitle
 
 添加联系人职业
 
@@ -160,7 +160,7 @@ func addGeographicPosition(longitude: Float64, latitude: Float64): Option
 func addOrganizationalTitle(title: String): Option
 ```
 
-##### func addOrganizationalRole
+func addOrganizationalRole
 
 添加联系人职位
 
@@ -168,7 +168,7 @@ func addOrganizationalTitle(title: String): Option
 func addOrganizationalRole(role: String): Option
 ```
 
-##### func addOrganizationalLogo
+func addOrganizationalLogo
 
 添加联系人公司/组织的logo
 
@@ -176,7 +176,7 @@ func addOrganizationalRole(role: String): Option
 func addOrganizationalLogo(path: String): Option
 ```
 
-##### func funcaddOrganizationalName
+func funcaddOrganizationalName
 
 添加联系人公司/组织名称
 
@@ -184,7 +184,7 @@ func addOrganizationalLogo(path: String): Option
 funcaddOrganizationalName(name!: String = "") : Option
 ```
 
-##### func getFormattedName
+func getFormattedName
 
 获取联系人姓名
 
@@ -192,105 +192,105 @@ funcaddOrganizationalName(name!: String = "") : Option
 func getFormattedName(): Option
 ```
 
-##### func getName
+func getName
 
 获取联系人姓名
 
 ```cangjie
 func getName(): VCardName
 ```
-##### func getName
+func getName
 
 获取联系人照片
 
 ```cangjie
 func getPhotograph(path!: String = "image.jpg"): Unit
 ```
-##### func getBirthdate
+func getBirthdate
 
 获取联系人生日
 
 ```cangjie
 func getBirthdate(): Time
 ```
-##### func getAddress
+func getAddress
 
 获取联系人地址
 
 ```cangjie
 func  getAddress(addressType: DeliveryType)(): VCardName
 ```
-##### func getTelephoneNumber
+func getTelephoneNumber
 
 获取联系人联系方式
 
 ```cangjie
 func getTelephoneNumber(telType: TelephoneType): Option
 ```
-##### func getEmail
+func getEmail
 
 获取联系人电子邮件
 
 ```cangjie
 func getEmail(emailType: EmailType): Option
 ```
-##### func getMailer
+func getMailer
 
 获取联系人电子邮件程序
 
 ```cangjie
 func getMailer(): Option
 ```
-##### func getTimeZone
+func getTimeZone
 
 获取联系人时区 HHmm
 
 ```cangjie
 func getTimeZone(): Option
 ```
-##### func getGeographicPosition
+func getGeographicPosition
 
 获取联系人地理位置
 
 ```cangjie
 func getGeographicPosition(): Option
 ```
-##### func getOrganizationTitle
+func getOrganizationTitle
 
 获取联系人职业
 
 ```cangjie
 func getOrganizationTitle(): Option
 ```
-##### func getOrganizationRole
+func getOrganizationRole
 
 获取联系人职位
 
 ```cangjie
 func getOrganizationRole(): Option
 ```
-##### func getOrganizationLogo
+func getOrganizationLogo
 
 获取联系人公司/组织LOGO
 
 ```cangjie
 func getOrganizationLogo(path!: String = "image.jpg"): Unit
 ```
-##### func getOrganizationName
+func getOrganizationName
 
 获取联系人公司/组织名称
 
 ```cangjie
 func getOrganizationName(): Option
 ```
-##### func clear
+func clear
 
 清空联系人信息
 
 ```cangjie
 func clear(): Unit
 ```
-##### func saveToVCF
+func saveToVCF
 
 将联系人信息保存到VCard文件(.vcf)
 
@@ -298,7 +298,7 @@ func clear(): Unit
 func saveToVCF(path: String): Unit
 ```
 
-##### func readFromVCF
+func readFromVCF
 
 从VCard文件(.vcf)中读取联系人信息
 
@@ -306,7 +306,7 @@ func saveToVCF(path: String): Unit
 func readFromVCF(path: String): Unit
 ```
 
-## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>编译执行
+## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>使用说明
 
 ### 编译
 
@@ -318,7 +318,7 @@ python3 ci_test/main.py build
 python3 ci_test/main.py test
 ```
 
-### 使用示例
+### 功能示例
 
 文件保存读取示例
 
