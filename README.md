@@ -52,9 +52,16 @@ VCard库，主要用来解析VCard文件(vcf)
 |   ├── vcard_name.cj
 |   └── vcard.cj
 └── test   
-    ├── HLT
-    ├── LLT
-    └── UT
+|   ├── HLT
+|   ├── LLT
+|   └── UT
+├── CHANGELOG.md
+├── gitee_gate.cfg
+├── LICENSE.txt
+├── module.json
+├── .gitignore
+├── README.md
+└── README.OpenSource
 ```
 
 - `doc`存放库的设计文档、使用文档、需求文档、LLT 用例覆盖报告
