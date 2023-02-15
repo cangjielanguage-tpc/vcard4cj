@@ -57,9 +57,9 @@ VCard库，主要用来解析VCard文件(vcf)
     └── UT
 ```
 
-- `doc`是库的设计文档、提案、库的使用文档
+- `doc`存放库的设计文档、使用文档、需求文档、LLT 用例覆盖报告
 - `src`是库源码目录
-- `test`存放测试用例，包括HLT用例、LLT 用例和UT用例
+- `test`存放 HLT 测试用例、LLT 自测用例和 UT 单元测试用例
 
 ### 接口说明
 
@@ -69,18 +69,20 @@ VCard库，主要用来解析VCard文件(vcf)
 
 ### 编译
 
-引入 testJekins 包,保持原目录结构
+1. 本项目编译运行方式
 
-地址：https://gitee.com/HW-PLLab/testJekins 将 src 下 ci_test 放入 cryptocj 根目录下
+   ```
+   source cangjie/envsetup.sh;
+   git clone https://gitee.com/HW-PLLab/vCard.git;
+   git clone https://gitee.com/HW-PLLab/testJekins.git;
+   cd vCard;
+   cp -r ../testJekins/src/ci_test .;
+   
+   python3 ci_test/main.py build   ---> 编译
+   python3 ci_test/main.py test;   ---> 执行 test/LLT 用例 
+   ```
 
-```
-cpm clean
-cpm update
-git clone https://gitee.com/HW-PLLab/testJekins
-apt-get install python3
-python3 ci_test/main.py build
-python3 ci_test/main.py test
-```
+   test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
 
