@@ -79,16 +79,21 @@ VCard库，主要用来解析VCard文件(vcf)
 1. 本项目编译运行方式
 
    ```
+   配置仓颉环境
    source cangjie/envsetup.sh;
+   引入vCard 包
    git clone https://gitee.com/HW-PLLab/vCard.git;
+   引入 testJekins 包
    git clone https://gitee.com/HW-PLLab/testJekins.git;
+   进入vCard 包
    cd vCard;
-   cp -r ../testJekins/src/ci_test .;
+   copy ci_test到VCard 包下
+   cp -r ../testJekins/src/ci_test;
    
    python3 ci_test/main.py build   ---> 编译
    python3 ci_test/main.py test;   ---> 执行 test/LLT 用例 
    ```
-
+   
    test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
@@ -96,8 +101,6 @@ VCard库，主要用来解析VCard文件(vcf)
 文件保存示例
 
 ```cangjie
-from std import time.*
-from vcard import vcard.*
 main () {
     let vcard = VCard()
     vcard.addFormattedName("Darth Vader")
@@ -126,10 +129,6 @@ setitionalNames:小张
 文件读取示例
 
 ```
-// DEPENDENCE: new_contact.vcf
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 main() {
 let vCard = VCard()
 vCard.readFromVCF("new_contact.vcf")
