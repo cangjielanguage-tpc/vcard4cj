@@ -83,7 +83,7 @@ VCard库，主要用来解析VCard文件(vcf)
    git clone https://gitee.com/HW-PLLab/vCard.git; ---> 拉取代码
    git clone https://gitee.com/HW-PLLab/testJekins.git; ---> 拉取编译脚本
    cd vCard;                            ---> 进入到vCard目录下
-   cp -r ../testJekins/src/ci_test;     ---> 将ci test复制到vCard的根目录
+   cp -r ../testJekins/src/ci_test .;     ---> 将ci test复制到vCard的根目录
    
    python3 ci_test/main.py build   ---> 编译
    python3 ci_test/main.py test;   ---> 执行 test/LLT 用例 
