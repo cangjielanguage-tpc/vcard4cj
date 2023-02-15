@@ -29,16 +29,8 @@ VCard库，主要用来解析VCard文件(vcf)
 
 
 
-##    <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 软件架构
+##    <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
-### 架构图
-
-<img src="README.assets/image-20230215190757560.png" alt="image-20230215190757560" style="zoom:50%;" />
-
-
-- 解析vcf文件
-
-- 读写vcf文件
 
 ### 源码目录
 
