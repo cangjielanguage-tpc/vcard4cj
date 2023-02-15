@@ -79,16 +79,11 @@ VCard库，主要用来解析VCard文件(vcf)
 1. 本项目编译运行方式
 
    ```
-   配置仓颉环境
-   source cangjie/envsetup.sh;
-   引入vCard 包
-   git clone https://gitee.com/HW-PLLab/vCard.git;
-   引入 testJekins 包
-   git clone https://gitee.com/HW-PLLab/testJekins.git;
-   进入vCard 包
-   cd vCard;
-   copy ci_test到VCard 包下
-   cp -r ../testJekins/src/ci_test;
+   
+   git clone https://gitee.com/HW-PLLab/vCard.git; ---> 拉取代码
+   git clone https://gitee.com/HW-PLLab/testJekins.git; ---> 拉取编译脚本
+   cd vCard;                            ---> 进入到vCard目录下
+   cp -r ../testJekins/src/ci_test;     ---> 将ci test复制到vCard的根目录
    
    python3 ci_test/main.py build   ---> 编译
    python3 ci_test/main.py test;   ---> 执行 test/LLT 用例 
