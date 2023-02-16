@@ -59,7 +59,6 @@ VCard库，主要用来解析VCard文件(vcf)
 ├── gitee_gate.cfg
 ├── LICENSE.txt
 ├── module.json
-├── .gitignore
 ├── README.md
 └── README.OpenSource
 ```
@@ -93,19 +92,20 @@ VCard库，主要用来解析VCard文件(vcf)
 
 ### 功能示例
 
-文件保存示例
+文件读取保存示例
 
 ```cangjie
 main () {
-    let vcard = VCard()
-    vcard.addFormattedName("Darth Vader")
+    let vCard = VCard()
+    vCard.addFormattedName("Darth Vader")
     vCard.addEmail(EmailType.X400, "xxx@xx.com")
-    vcard.saveToVCF("vader.vcf")
-    vCard.readFromVCF("vader.vcf")
+    vCard.saveToVCF("${path}/newcard.vcf")
+    vCard.readFromVCF("${path}/newcard.vcf")
     var vCardName = VCardName(familyName:"张",givenName:"三",setitionalNames:"小张",namePrefix:"",nameSuffix:"")
+
     vCard.addName(vCardName)
     let n = vCard.getName()
-    println(vCard.getFormattedName(FN))
+    println(vCard.getFormattedName())
     println(vCard.getEmail(EmailType.X400))
     println("familyName: ${n.getFamilyName()}")
     println("givenName:${n.getGivenName()}")
@@ -116,18 +116,9 @@ main () {
 ```cangjie
 Darth Vader
 xxx@xx.com
-familyName:张
+familyName: 张
 givenName:三
-setitionalNames:小张
-```
-
-文件读取示例
-
-```
-main() {
-let vCard = VCard()
-vCard.readFromVCF("new_contact.vcf")
-}
+setitionalNames: 小张
 ```
 
 
