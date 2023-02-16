@@ -1,9 +1,9 @@
 {
-	"cjc_version": "0.35.6",
-	"organization": "kool",
+	"cjc_version": "0.36.4",
+	"organization": "cangjie",
 	"name": "vcard",
 	"description": "A third party library that process the v-card",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"requires": {},
 	"package_requires": {},
 	"foreign_requires": {},
