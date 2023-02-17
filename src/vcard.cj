@@ -9,7 +9,6 @@
 
 package vcard
 
-from std import io.*
 from std import collection.*
 from std import time.*
 
@@ -384,7 +383,16 @@ public class VCard {
 
         let stream = File(path,OpenOption.Open(true,false))
             if (stream.canRead()) {
-                let temp = File.readFrom(path)
+                let temp: Array<Byte>
+                try {
+                    try {
+                temp = File.readFrom(path)
+                    }catch(e: IllegalArgumentException){
+                        throw IllegalArgumentException("the file path contains a null character")
+                    }
+                } catch(e: FSException) {
+                    throw FSException("The file path is empty & the file is unreadable & the file failed to read")
+                }
                 let temp1 = unsafe { String.fromUtf8Unchecked(temp) }
                 let items = temp1.split("\r\n", removeEmpty: true)
                 content.clear()
