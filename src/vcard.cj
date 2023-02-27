@@ -391,7 +391,7 @@ public class VCard {
                         throw IllegalArgumentException("the file path contains a null character")
                     }
                 } catch(e: FSException) {
-                    throw FSException("The file path is empty & the file is unreadable & the file failed to read")
+                    throw ReadException("The file path is empty & the file is unreadable & the file failed to read")
                 }
                 let temp1 = unsafe { String.fromUtf8Unchecked(temp) }
                 let items = temp1.split("\r\n", removeEmpty: true)
