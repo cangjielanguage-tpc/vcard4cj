@@ -75,20 +75,30 @@ VCard库，主要用来解析VCard文件(vcf)
 
 ### 编译
 
-1. 本项目编译运行方式
+#### Linux环境编译
 
-   ```
-   
-   git clone https://gitee.com/HW-PLLab/vCard.git  ---> 拉取代码
-   git clone https://gitee.com/HW-PLLab/testJekins.git  ---> 拉取编译脚本
-   cd vCard                              ---> 进入到vCard目录下
-   cp -r ../testJekins/src/ci_test .     ---> 将ci test复制到vCard的根目录
-   
-   python3 ci_test/main.py build   ---> 编译
-   python3 ci_test/main.py test   ---> 执行 test/LLT 用例 
-   ```
-   
-   test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
+```
+
+git clone https://gitee.com/HW-PLLab/vcard.git  ---> 拉取代码
+git clone https://gitee.com/HW-PLLab/testJekins.git  ---> 拉取编译脚本
+cd vcard                              ---> 进入到vcard目录下
+cp -r ../testJekins/src/ci_test .     ---> 将ci test复制到vCard的根目录
+
+python3 ci_test/main.py build   ---> 编译
+```
+
+#### Windows环境编译
+
+```
+git clone https://gitee.com/HW-PLLab/vcard.git  ---> 拉取代码
+cd vcard                              ---> 进入到vcard目录下
+cpm build -V   ---> 编译
+cpm test - V   ---> 执行 test/LLT 用例
+```
+
+#### 
+
+test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
 
