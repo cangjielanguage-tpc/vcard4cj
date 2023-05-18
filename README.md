@@ -1,5 +1,5 @@
 <div align="center">
-<h1>vd</h1>
+<h1>vcard4cj</h1>
 </div>
 
 <p align="center">
@@ -14,7 +14,7 @@
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/>介绍
 
-VCard库，主要用来解析VCard文件(vcf)
+vcard4cj库，主要用来解析VCard文件(vcf)
 
 ### 特性
 
@@ -79,9 +79,9 @@ VCard库，主要用来解析VCard文件(vcf)
 
 ```
 
-git clone https://gitee.com/HW-PLLab/vcard.git  ---> 拉取代码
+git clone https://gitee.com/HW-PLLab/vcard4cj.git  ---> 拉取代码
 git clone https://gitee.com/HW-PLLab/testJekins.git  ---> 拉取编译脚本
-cd vcard                              ---> 进入到vcard目录下
+cd vcard4cj                              ---> 进入到vcard目录下
 cp -r ../testJekins/src/ci_test .     ---> 将ci test复制到vCard的根目录
 
 python3 ci_test/main.py build   ---> 编译
@@ -90,8 +90,8 @@ python3 ci_test/main.py build   ---> 编译
 #### Windows环境编译
 
 ```
-git clone https://gitee.com/HW-PLLab/vcard.git  ---> 拉取代码
-cd vcard                              ---> 进入到vcard目录下
+git clone https://gitee.com/HW-PLLab/vcard4cj.git  ---> 拉取代码
+cd vcard4cj                              ---> 进入到vcard目录下
 cpm build -V   ---> 编译
 cpm test - V   ---> 执行 test/LLT 用例
 ```
