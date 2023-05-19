@@ -1,4 +1,4 @@
-// 3rd_party_lib:vcard/build/vcard
+// 3rd_party_lib:vcard4cj/build/vcard4cj
 // data_file:test.jpg
 // data_file:小图片.jpg
 // data_file:readtest.jpg
@@ -11,7 +11,7 @@ package test
 from std import unittest.*
 from std import unittest.testmacro.*
 
-from vcard import vcard.*
+from vcard4cj import vcard.*
 from std import collection.*
 from std import os.posix.*
 

@@ -7,7 +7,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from vcard import vcard.*
+from vcard4cj import vcard.*
 from std import time.*
 
 

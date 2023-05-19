@@ -1,4 +1,4 @@
-// 3rd_party_lib:vcard/build/vcard
+// 3rd_party_lib:vcard4cj/build/vcard4cj
 // data_file:test002_008.vcf
 // data_file:test009.vcf
 // data_file:test010.vcf
@@ -10,7 +10,7 @@ package test
 from std import unittest.*
 from std import unittest.testmacro.*
 
-from vcard import vcard.*
+from vcard4cj import vcard.*
 from std import time.*
 from std import collection.*
 from std import os.posix.*
