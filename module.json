@@ -1,5 +1,5 @@
 {
-	"cjc_version": "0.37.2",
+	"cjc_version": "0.39.5",
 	"organization": "cangjie",
 	"name": "vcard4cj",
 	"description": "A third party library that process the v-card",
