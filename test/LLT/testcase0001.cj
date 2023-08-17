@@ -34,7 +34,7 @@ main() {
     address.setStreet("xx street")
 
     vCard.addAddress(address)
-    vCard.addBirthdate(Time.now())
+    vCard.addBirthdate(DateTime.now())
    
     vCard.addEmail(EmailType.X400, "xxx@xx.com")
     vCard.addGeographicPosition(100.0, 50.0)
@@ -67,7 +67,7 @@ main() {
     println("extendedAddress: ${addr.getExtendedAddress()}")
     println("street: ${addr.getStreet()}")
     println("region: ${addr.getRegion()}")
-    vCard.addBirthdate(Time.now())
+    vCard.addBirthdate(DateTime.now())
     let birthdate = vCard.getBirthdate()
     println("${birthdate}")
     vCard.addPhotograph("./test2.jpg")

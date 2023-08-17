@@ -7,3 +7,5 @@ ci_lib
 ci_test
 bin
 module-resolve.json
+.cjpm-history
+module-lock.json

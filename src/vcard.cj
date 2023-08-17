@@ -58,10 +58,10 @@ public class VCard {
     /**
      * The Function is addBirthdate
      *
-     * @param birthDate of Time
+     * @param birthDate of DateTime
      * @since 0.35.6
      */
-    public func addBirthdate(birthDate: Time) {
+    public func addBirthdate(birthDate: DateTime) {
         let dateTime = birthDate.toString("yyyyMMdd")
         content.put("BDAY:", dateTime)
     }
@@ -220,7 +220,7 @@ public class VCard {
      */
     public func getBirthdate() {
         let dateStr = content.get("BDAY:").getOrThrow()
-        Time.parse(dateStr, "yyyyMMdd")
+        DateTime.parse(dateStr, "yyyyMMdd")
     }
 
     /**
