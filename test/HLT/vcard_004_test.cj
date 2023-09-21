@@ -58,13 +58,13 @@ public class VCardTestD {
         let vCard = VCard()
         let readCard = VCard()
 
-        let dateA = Time.now()
+        let dateA = DateTime.now()
         vCard.addBirthdate(dateA)
         vCard.saveToVCF("${path}/test009.vcf") // 注意,目前只保存 年 月 日
         readCard.readFromVCF("${path}/test009.vcf")
-        @Expect(readCard.getBirthdate().year(), dateA.year())
-        @Expect(readCard.getBirthdate().month().value(), dateA.month().value())
-        @Expect(readCard.getBirthdate().day(), dateA.day())
+        @Expect(readCard.getBirthdate().year, dateA.year)
+        @Expect(readCard.getBirthdate().monthValue, dateA.monthValue)
+        @Expect(readCard.getBirthdate().dayOfMonth, dateA.dayOfMonth)
         
         //let dateB = None<Time>
         //vCard.addBirthdate(dateB) // 在编译的部分就会报错拦截
