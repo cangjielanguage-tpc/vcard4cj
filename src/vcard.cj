@@ -73,7 +73,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addAddress(address: VCardAddress) {
-        content.put("ADR;" + address.getType() + ':', address.toString())
+        content.put("ADR;${address.getType()}:", address.toString())
     }
 
     /**
@@ -84,7 +84,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addTelephoneNumber(telType: TelephoneType, number: String) {
-        content.put("TEL;" + telType.toString() + ':', number)
+        content.put("TEL;${telType.toString()}:", number)
     }
 
     /**
@@ -95,7 +95,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addEmail(mailType: EmailType, email: String) {
-        content.put("EMAIL;" + mailType.toString() + ':', email)
+        content.put("EMAIL;${mailType.toString()}:", email)
     }
 
     /**
@@ -188,7 +188,7 @@ public class VCard {
 
         let fn = content.get("N:").getOrThrow()
 
-        let fns = fn.split(';')
+        let fns = fn.split(";")
         try {
             VCardName(
                 familyName: fns[0],
@@ -231,7 +231,7 @@ public class VCard {
      */
     public func getAddress(addressType: DeliveryType): VCardAddress {
         let addr = content.get("ADR;" + addressType.toString() + ":").getOrThrow()
-        let addrs = addr.split(';')
+        let addrs = addr.split(";")
         try {
             VCardAddress(
                 addressType,
@@ -255,7 +255,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func getTelephoneNumber(telType: TelephoneType) {
-        content.get("TEL;" + telType.toString() + ':').getOrThrow()
+        content.get("TEL;${telType.toString()}:").getOrThrow()
     }
 
     /**
@@ -265,7 +265,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func getEmail(emailType: EmailType) {
-        content.get("EMAIL;" + emailType.toString() + ':').getOrThrow()
+        content.get("EMAIL;${emailType.toString()}:").getOrThrow()
     }
 
     /**
@@ -360,7 +360,7 @@ public class VCard {
                 } 
                 let sbString = begin + "\r\n" + version + "\r\n" + sb.toString() + "\r\n" + end
                 
-                let sbBytes = sbString.toUtf8Array()
+                let sbBytes = sbString.toArray()
                 
                 stream.write(sbBytes)
                 stream.flush()
@@ -397,7 +397,7 @@ public class VCard {
                 let items = temp1.split("\r\n", removeEmpty: true)
                 content.clear()
                 for (item in items) {
-                    let keyValue = item.split(':',2)
+                    let keyValue = item.split(":",2)
                     content.put(keyValue[0]+":", keyValue[1])
                 }
                 stream.flush()

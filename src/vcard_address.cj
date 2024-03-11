@@ -50,7 +50,7 @@ public class VCardAddress <: ToString {
      * @since 0.35.6
      */
     public override func toString() {
-        postOfficeAddress + ';' + extendedAddress + ';' + street + ';' + locality + ';' + region + ';' + postalCode + ';' + country
+        return "${postOfficeAddress};${extendedAddress};${street};${locality};${region};${postalCode};${country}"
     }
 
     public func setAddressType(addressType: DeliveryType) {

@@ -38,7 +38,7 @@ public class VCardName <: ToString {
      */
 
     public override func toString() {
-        familyName + ';' + givenName + ';' + setitionalNames + ';' + namePrefix + ';' + nameSuffix
+        return "${familyName};${givenName};${setitionalNames};${namePrefix};${nameSuffix}"
     }
 
     public func setFamilyName(familyName: String) {
