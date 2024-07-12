@@ -9,3 +9,8 @@ bin
 module-resolve.json
 .cjpm-history
 module-lock.json
+.cache/
+cjpm.lock
+cjpm.toml
+target/
+*.macrocall
