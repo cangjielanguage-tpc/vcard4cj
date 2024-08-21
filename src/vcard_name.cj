@@ -7,7 +7,7 @@
  * The file declars the VCardName class.
  */
  
-package vcard
+package vcard4cj
 
 public class VCardName <: ToString {
     var familyName: String

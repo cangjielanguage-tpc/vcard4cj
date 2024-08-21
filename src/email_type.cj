@@ -7,7 +7,7 @@
  * The file declars the EmailType class.
  */
 
-package vcard
+package vcard4cj
 
 public enum EmailType <: ToString {
     AOL | AppleLink | ATTMail | CIS | EWorld | INTERNET | IBMMail | MCIMail | POWERSHARE | PRODIGY | TLX | X400

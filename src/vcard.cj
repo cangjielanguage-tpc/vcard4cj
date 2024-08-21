@@ -7,10 +7,11 @@
  * The file declars the VCard class.
  */
 
-package vcard
+package vcard4cj
 
-from std import collection.*
-from std import time.*
+import std.collection.*
+import std.time.*
+import std.fs.*
 
 public class VCard {
 

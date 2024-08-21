@@ -7,7 +7,7 @@
  * The file declars the DeliveryType class.
  */
  
-package vcard
+package vcard4cj
 
 public enum DeliveryType <: ToString {
     | DOM | INTL | POSTAL | PARCEL | HOME | WORK

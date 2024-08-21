@@ -1,0 +1,13 @@
+[dependencies]
+
+[package]
+  cjc-version = "0.53.4"
+  compile-option = ""
+  description = "A third party library that process the v-card"
+  link-option = ""
+  name = "vcard4cj"
+  output-type = "dynamic"
+  src-dir = "src"
+  target-dir = ""
+  version = "0.0.2"
+  package-configuration = {}

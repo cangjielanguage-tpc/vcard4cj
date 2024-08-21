@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.2-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.51.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-92.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -38,8 +38,7 @@ vcard4cj库，主要用来解析VCard文件(vcf)
 .
 ├── README.md
 ├── doc
-│   ├── assets     
-│   ├── cjov     
+│   ├── assets       
 │   ├── feature_api.md     
 │   └── design.md  
 ├── src
@@ -56,9 +55,9 @@ vcard4cj库，主要用来解析VCard文件(vcf)
 |   ├── LLT
 |   └── UT
 ├── CHANGELOG.md
-├── gitee_gate.cfg
-├── LICENSE.txt
-└── README.OpenSource
+├── cjpm.toml
+├── LICENSE
+└── README.OPENSOURCE
 ```
 
 - `doc`存放库的设计文档、使用文档、需求文档、LLT 用例覆盖报告
@@ -77,26 +76,22 @@ vcard4cj库，主要用来解析VCard文件(vcf)
 
 ```
 
-git clone https://gitee.com/HW-PLLab/vcard4cj.git  ---> 拉取代码
-git clone https://gitee.com/HW-PLLab/testJekins.git  ---> 拉取编译脚本
+git clone https://gitcode.com/Cangjie-TPC/vcard4cj.git  ---> 拉取代码
 cd vcard4cj                              ---> 进入到vcard目录下
-cp -r ../testJekins/src/ci_test .     ---> 将ci test复制到vCard的根目录
-
-python3 ci_test/main.py build   ---> 编译
+cjpm build -V  ---> 编译
 ```
 
 #### Windows环境编译
 
 ```
-git clone https://gitee.com/HW-PLLab/vcard4cj.git  ---> 拉取代码
+git clone https://gitcode.com/Cangjie-TPC/vcard4cj.git  ---> 拉取代码
 cd vcard4cj                              ---> 进入到vcard目录下
-cpm build -V   ---> 编译
-cpm test - V   ---> 执行 test/LLT 用例
+cjpm build -V   ---> 编译
+
+cjc -O2  --import-path="${path-to-project}\target\release" -L ${path-to-project}\target\release\vcard4cj  -l vcard4cj  ${path-to-project}\test\HLT\vcard_001_test.cj  -o ${path-to-project}\test\HLT\vcard_001_test.cj.out --test    ---> HLT用例编译
+
 ```
 
-#### 
-
-test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
 

@@ -7,11 +7,11 @@
  * The file declars the MediaUtility class.
  */
  
-package vcard
+package vcard4cj
 
-from encoding import base64.*
-from std import io.*
-from std import fs.*
+import encoding.base64.*
+import std.io.*
+import std.fs.*
 
 public class MediaUtility {
     /**

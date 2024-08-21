@@ -7,7 +7,7 @@
  * The file declars the VCardAddress class.
  */
  
-package vcard
+package vcard4cj
 
 public class VCardAddress <: ToString {
     var addressType: DeliveryType
