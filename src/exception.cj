@@ -7,7 +7,7 @@
  * The file declars the ReadException class.
  */
 
-package vcard
+package vcard4cj
 
 public class ReadException <: Exception {
 

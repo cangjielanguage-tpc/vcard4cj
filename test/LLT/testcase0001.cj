@@ -7,9 +7,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from vcard4cj import vcard.*
-from std import time.*
-
+import std.time.*
+import vcard4cj.*
 
 main() {
     let vCard = VCard()

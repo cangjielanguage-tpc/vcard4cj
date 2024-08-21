@@ -11,6 +11,9 @@ module-resolve.json
 module-lock.json
 .cache/
 cjpm.lock
-cjpm.toml
 target/
 *.macrocall
+test/log/
+test/report/
+test/tmp/
+test_temp/

@@ -7,7 +7,7 @@
  * The file declars the TelephoneType class.
  */
  
-package vcard
+package vcard4cj
 
 public enum TelephoneType <: ToString {
     PREF | WORK | HOME | VOICE | FAX | MSG | CELL | PAGER | BBS | MODEM | CAR | ISDN | VIDEO

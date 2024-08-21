@@ -112,7 +112,7 @@ MIT License
 文件保存读取示例
 
 ```cangjie
-from std import time.*
+import std.time.*
 from vcard import vcard.*
 main () {
     let vcard = VCard()

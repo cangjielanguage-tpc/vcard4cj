@@ -3,12 +3,11 @@
 
 package test
 
-from std import unittest.*
-from std import unittest.testmacro.*
-
-from vcard4cj import vcard.*
-from std import collection.*
-from std import os.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.collection.*
+import std.os.posix.*
+import vcard4cj.*
 
 @Test
 public class VCardTestK {
