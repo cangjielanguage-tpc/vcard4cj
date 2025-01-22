@@ -6,7 +6,7 @@ package test
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.collection.*
-import std.os.posix.*
+import std.posix.*
 import vcard4cj.*
 
 @Test

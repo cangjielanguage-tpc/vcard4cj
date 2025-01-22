@@ -32,7 +32,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addFormattedName(fn: String) {
-        content.put("FN:", fn)
+        content.add("FN:", fn)
     }
 
     /**
@@ -42,7 +42,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addName(name: VCardName) {
-        content.put("N:", name.toString())
+        content.add("N:", name.toString())
     }
 
     /**
@@ -53,7 +53,7 @@ public class VCard {
      */
     public func addPhotograph(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
-        content.put("PHOTO;ENCODING=BASE64;TYPE=JPEG:", img)
+        content.add("PHOTO;ENCODING=BASE64;TYPE=JPEG:", img)
     }
 
     /**
@@ -63,8 +63,8 @@ public class VCard {
      * @since 0.35.6
      */
     public func addBirthdate(birthDate: DateTime) {
-        let dateTime = birthDate.toString("yyyyMMdd")
-        content.put("BDAY:", dateTime)
+        let dateTime = birthDate.toString(DateTimeFormat.of("yyyyMMdd"))
+        content.add("BDAY:", dateTime)
     }
 
     /**
@@ -74,7 +74,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addAddress(address: VCardAddress) {
-        content.put("ADR;${address.getType()}:", address.toString())
+        content.add("ADR;${address.getType()}:", address.toString())
     }
 
     /**
@@ -85,7 +85,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addTelephoneNumber(telType: TelephoneType, number: String) {
-        content.put("TEL;${telType.toString()}:", number)
+        content.add("TEL;${telType.toString()}:", number)
     }
 
     /**
@@ -96,7 +96,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addEmail(mailType: EmailType, email: String) {
-        content.put("EMAIL;${mailType.toString()}:", email)
+        content.add("EMAIL;${mailType.toString()}:", email)
     }
 
     /**
@@ -106,7 +106,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addMailer(mailer: String) {
-        content.put("MAILER:", mailer)
+        content.add("MAILER:", mailer)
     }
 
     /**
@@ -116,7 +116,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addTimeZone(timezone: String) {
-        content.put("TZ:", timezone)
+        content.add("TZ:", timezone)
     }
 
     /**
@@ -127,7 +127,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addGeographicPosition(longitude: Float64, latitude: Float64) {
-        content.put("GEO:", longitude.toString() + "," + latitude.toString())
+        content.add("GEO:", longitude.toString() + "," + latitude.toString())
     }
 
     /**
@@ -137,7 +137,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addOrganizationalTitle(title: String) {
-        content.put("TITLE:", title)
+        content.add("TITLE:", title)
     }
 
     /**
@@ -147,7 +147,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addOrganizationalRole(role: String) {
-        content.put("ROLE:", role)
+        content.add("ROLE:", role)
     }
 
     /**
@@ -158,7 +158,7 @@ public class VCard {
      */
     public func addOrganizationalLogo(path: String) {
         let img = MediaUtility.encodeImageToBase64(path)
-        content.put("LOGO;ENCODING=BASE64;TYPE=JPEG:", img)
+        content.add("LOGO;ENCODING=BASE64;TYPE=JPEG:", img)
     }
 
     /**
@@ -168,7 +168,7 @@ public class VCard {
      * @since 0.35.6
      */
     public func addOrganizationalName(name: String) {
-        content.put("ORG:", name)
+        content.add("ORG:", name)
     }
 
     /**
@@ -185,8 +185,7 @@ public class VCard {
      *
      * @since 0.35.6
      */
-    public func getName() : VCardName {
-
+    public func getName(): VCardName {
         let fn = content.get("N:").getOrThrow()
 
         let fns = fn.split(";")
@@ -199,7 +198,7 @@ public class VCard {
                 nameSuffix: fns[4]
             )
         } catch (ex: IndexOutOfBoundsException) {
-            throw Exception("Name Format Error : IndexOutOfBoundsException" )
+            throw Exception("Name Format Error : IndexOutOfBoundsException")
         }
     }
 
@@ -211,7 +210,6 @@ public class VCard {
      */
     public func getPhotograph(path!: String = "image.jpg") {
         MediaUtility.decodeBase64ToImage(content.get("PHOTO;ENCODING=BASE64;TYPE=JPEG:").getOrThrow(), path: path)
-        
     }
 
     /**
@@ -352,25 +350,22 @@ public class VCard {
         let begin = "BEGIN:VCARD"
         let version = "VERSION:2.1"
         let end = "END:VCARD"
-        let stream = File(path,OpenOption.Open(true,true))
-        if (stream.canRead()) {
-            if (stream.canWrite()) {
-                var sb = StringBuilder()
-                for((k,v)in content){
-                    sb.append(k+v+"\r\n")
-                } 
-                let sbString = begin + "\r\n" + version + "\r\n" + sb.toString() + "\r\n" + end
-                
-                let sbBytes = sbString.toArray()
-                
-                stream.write(sbBytes)
-                stream.flush()
-                stream.close()
-            } else {
-                throw WriteException("Can not write to vcf file")
+
+        if (exists(path)) {
+            let stream = File(path, OpenMode.ReadWrite)
+            var sb = StringBuilder()
+            for ((k, v) in content) {
+                sb.append(k + v + "\r\n")
             }
+            let sbString = begin + "\r\n" + version + "\r\n" + sb.toString() + "\r\n" + end
+
+            let sbBytes = sbString.toArray()
+
+            stream.write(sbBytes)
+            stream.flush()
+            stream.close()
         } else {
-            throw ReadException("Can not read vcf file")
+            throw FSException("vcf file not existed")
         }
     }
 
@@ -381,30 +376,29 @@ public class VCard {
      * @since 0.35.6
      */
     public func readFromVCF(path: String) {
-
-        let stream = File(path,OpenOption.Open(true,false))
-            if (stream.canRead()) {
-                let temp: Array<Byte>
+        let stream = File(path, OpenMode.Read)
+        if (stream.canRead()) {
+            let temp: Array<Byte>
+            try {
                 try {
-                    try {
-                temp = File.readFrom(path)
-                    }catch(e: IllegalArgumentException){
-                        throw IllegalArgumentException("the file path contains a null character")
-                    }
-                } catch(e: FSException) {
-                    throw ReadException("The file path is empty & the file is unreadable & the file failed to read")
+                    temp = File.readFrom(path)
+                } catch (e: IllegalArgumentException) {
+                    throw IllegalArgumentException("the file path contains a null character")
                 }
-                let temp1 = unsafe { String.fromUtf8Unchecked(temp) }
-                let items = temp1.split("\r\n", removeEmpty: true)
-                content.clear()
-                for (item in items) {
-                    let keyValue = item.split(":",2)
-                    content.put(keyValue[0]+":", keyValue[1])
-                }
-                stream.flush()
-                stream.close()
-            } else {
-                throw ReadException("Can not read vcf file")
+            } catch (e: FSException) {
+                throw ReadException("The file path is empty & the file is unreadable & the file failed to read")
             }
+            let temp1 = unsafe { String.fromUtf8Unchecked(temp) }
+            let items = temp1.split("\r\n", removeEmpty: true)
+            content.clear()
+            for (item in items) {
+                let keyValue = item.split(":", 2)
+                content.add(keyValue[0] + ":", keyValue[1])
+            }
+            stream.flush()
+            stream.close()
+        } else {
+            throw ReadException("Can not read vcf file")
+        }
     }
 }
