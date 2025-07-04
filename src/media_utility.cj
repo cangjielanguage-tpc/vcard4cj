@@ -9,7 +9,7 @@
 
 package vcard4cj
 
-import encoding.base64.*
+import stdx.encoding.base64.*
 import std.io.*
 import std.fs.*
 
